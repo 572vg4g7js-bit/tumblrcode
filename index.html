@@ -12,15 +12,15 @@
 <title>FicStudio</title>
 <style>
 :root {
-  --bg: #f5f4f1;
+  --bg: #f6f5f2;
   --surface: #ffffff;
-  --surface2: #f0efec;
-  --text: #282a31;
-  --muted: #7f7f89;
-  --line: #e5e2dd;
-  --accent: #8278d9;
-  --accent-soft: #eeecfb;
-  --shadow: 0 6px 24px rgba(30, 25, 55, 0.06);
+  --surface2: #efeee9;
+  --text: #27282e;
+  --muted: #7d7e88;
+  --line: #e4e1dc;
+  --accent: #7f74d8;
+  --accent-soft: #edeafb;
+  --shadow: 0 6px 24px rgba(28, 24, 52, 0.06);
 }
 
 * {
@@ -40,69 +40,45 @@ html, body {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
   transition: background 0.22s ease, color 0.22s ease;
 }
 
-/* Theme palettes */
+/* Theme Palettes */
 body.theme-light {
-  --bg: #f7f7f5;
+  --bg: #f6f5f2;
   --surface: #ffffff;
-  --surface2: #efefe9;
-  --text: #27282d;
-  --muted: #7d7e87;
-  --line: #e6e5e0;
-  --accent: #6e72c9;
-  --accent-soft: #ededfa;
-  --shadow: 0 6px 24px rgba(30, 28, 52, 0.05);
+  --surface2: #efeee9;
+  --text: #27282e;
+  --muted: #7d7e88;
+  --line: #e4e1dc;
+  --accent: #7f74d8;
+  --accent-soft: #edeafb;
+  --shadow: 0 6px 24px rgba(28, 24, 52, 0.06);
 }
 
-body.theme-lavender {
-  --bg: #f0edf8;
-  --surface: #fbf9ff;
-  --surface2: #e9e3f4;
-  --text: #302b40;
-  --muted: #847c93;
-  --line: #dcd3ec;
-  --accent: #8971d4;
-  --accent-soft: #e9e0fb;
-  --shadow: 0 6px 24px rgba(67, 45, 112, 0.08);
-}
-
-body.theme-blush {
-  --bg: #f8eeee;
-  --surface: #fffafa;
-  --surface2: #f3e5e5;
-  --text: #3b3035;
-  --muted: #937d85;
-  --line: #e8d5d9;
-  --accent: #ce8198;
-  --accent-soft: #f6e1e9;
-  --shadow: 0 6px 24px rgba(98, 45, 65, 0.07);
-}
-
-body.theme-mint {
-  --bg: #edf4ef;
-  --surface: #fbfffc;
-  --surface2: #e2eee6;
-  --text: #293b32;
-  --muted: #788a80;
-  --line: #d4e4d8;
-  --accent: #579d7a;
-  --accent-soft: #dcefe3;
-  --shadow: 0 6px 24px rgba(34, 78, 56, 0.07);
+body.theme-pastel {
+  --bg: #f2eef9;
+  --surface: #fcfaff;
+  --surface2: #e9e2f5;
+  --text: #312a42;
+  --muted: #847b96;
+  --line: #ddd2ef;
+  --accent: #8c70d6;
+  --accent-soft: #ebe1fb;
+  --shadow: 0 6px 24px rgba(66, 44, 112, 0.08);
 }
 
 body.theme-dark {
-  --bg: #16171d;
-  --surface: #21222a;
-  --surface2: #2a2b35;
-  --text: #f2f1f6;
-  --muted: #9f9eab;
-  --line: #353642;
+  --bg: #15161c;
+  --surface: #202129;
+  --surface2: #292a34;
+  --text: #f2f1f7;
+  --muted: #9e9dab;
+  --line: #343542;
   --accent: #a69aff;
-  --accent-soft: #332f45;
-  --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  --accent-soft: #322e46;
+  --shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
 }
 
 button, input, select, textarea {
@@ -113,12 +89,12 @@ button {
   cursor: pointer;
 }
 
-/* Keep form controls at >= 16px on iOS so tapping never triggers auto-zoom */
+/* Keep inputs & selects >= 16px on iOS so focus never triggers zoom */
 input, textarea, select {
   font-size: 16px;
 }
 
-/* Smooth scrollable areas with no rubber-band bleed and hidden scrollbars */
+/* Scrollable containers with no rubber-band leak & hidden scrollbars */
 .scroll-area {
   overflow-y: auto;
   overflow-x: hidden;
@@ -131,7 +107,7 @@ input, textarea, select {
   display: none;
 }
 
-/* Bubbly spring tap animation */
+/* Bubbly tactile button press feedback */
 .bubbly {
   transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, opacity 0.18s ease;
 }
@@ -149,41 +125,41 @@ input, textarea, select {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   background: var(--bg);
   color: var(--text);
-  transition: opacity 380ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms ease;
+  transition: opacity 360ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms ease;
 }
 
 #splash-screen.is-hidden {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   visibility: hidden;
   pointer-events: none;
 }
 
 .splash-badge {
-  width: 74px;
-  height: 74px;
-  border-radius: 24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
   background: var(--accent);
   color: #ffffff;
   display: grid;
   place-items: center;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -1px;
-  box-shadow: 0 14px 32px rgba(130, 120, 217, 0.28);
-  animation: splashPulse 1.3s ease-in-out infinite alternate;
+  box-shadow: 0 14px 30px rgba(127, 116, 216, 0.28);
+  animation: splashBob 1.2s ease-in-out infinite alternate;
 }
 
-@keyframes splashPulse {
-  from { transform: scale(0.97); }
-  to { transform: scale(1.04); }
+@keyframes splashBob {
+  from { transform: translateY(0) scale(0.98); }
+  to { transform: translateY(-4px) scale(1.03); }
 }
 
 .splash-title {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 800;
   letter-spacing: -0.7px;
 }
@@ -194,7 +170,7 @@ input, textarea, select {
   font-weight: 600;
 }
 
-/* Top bubble-in / bubble-out notification pill */
+/* Top Toast Pill (auto-dismisses on scroll) */
 .save-toast {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 12px);
@@ -213,10 +189,10 @@ input, textarea, select {
   font-weight: 700;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -22px) scale(0.75);
+  transform: translate(-50%, -22px) scale(0.76);
   transition:
-    opacity 190ms ease,
-    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 180ms ease,
+    transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .save-toast .bubble-dot {
@@ -234,15 +210,15 @@ input, textarea, select {
 
 .save-toast.is-leaving {
   opacity: 0;
-  transform: translate(-50%, -18px) scale(0.82);
+  transform: translate(-50%, -18px) scale(0.84);
   transition:
-    opacity 190ms ease,
-    transform 260ms cubic-bezier(0.36, 0, 0.66, -0.56);
+    opacity 180ms ease,
+    transform 250ms cubic-bezier(0.36, 0, 0.66, -0.56);
 }
 
-/* Main App Frame */
+/* App Shell */
 .app {
-  max-width: 920px;
+  max-width: 880px;
   height: 100dvh;
   margin: 0 auto;
   display: flex;
@@ -253,8 +229,8 @@ input, textarea, select {
 }
 
 .topbar {
-  min-height: 60px;
-  padding: 8px 16px;
+  min-height: 58px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -268,9 +244,6 @@ input, textarea, select {
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.8px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
 }
 
 .brand span {
@@ -280,7 +253,7 @@ input, textarea, select {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -301,143 +274,93 @@ input, textarea, select {
   border-color: transparent;
 }
 
-.theme-select, .model-select {
+.theme-select {
   border: 1px solid var(--line);
   background: var(--surface2);
   color: var(--text);
   border-radius: 999px;
-  padding: 7px 12px;
+  padding: 7px 11px;
   font-size: 16px;
   font-weight: 600;
   outline: none;
-  max-width: 195px;
+  max-width: 155px;
 }
 
-.nav {
+.subbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
-  flex-wrap: wrap;
   flex-shrink: 0;
 }
 
-.nav-tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.nav-tabs button {
-  border: 0;
-  background: transparent;
+.subbar-status {
+  font-size: 12px;
   color: var(--muted);
-  padding: 7px 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.ghost-pill {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 650;
 }
 
-.nav-tabs button.active {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
+/* Main Unified Feed Workspace */
 main {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 14px 16px;
+  padding: 12px 14px 14px;
+  gap: 10px;
 }
 
-.view {
-  display: none;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.view.active {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Chat View */
-.chat-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-  flex-shrink: 0;
-}
-
-.mode-toggle {
-  display: inline-flex;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 3px;
-}
-
-.mode-toggle button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.mode-toggle button.active {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.ghost-pill {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  border-radius: 999px;
-  padding: 7px 13px;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.chat-stream {
+.feed-stream {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-bottom: 14px;
+  gap: 12px;
+  padding-bottom: 10px;
 }
 
 .empty-state {
   background: var(--surface);
   border: 1px dashed var(--line);
-  border-radius: 22px;
-  padding: 24px 18px;
+  border-radius: 20px;
+  padding: 20px 16px;
   text-align: center;
   box-shadow: var(--shadow);
 }
 
 .empty-state h2 {
   margin: 0 0 6px;
-  font-size: 19px;
+  font-size: 18px;
   letter-spacing: -0.4px;
 }
 
 .empty-state p {
-  margin: 0 auto 14px;
-  max-width: 480px;
+  margin: 0 auto 12px;
+  max-width: 470px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -446,7 +369,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .chip {
@@ -454,144 +377,115 @@ main {
   background: var(--surface2);
   color: var(--text);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 7px 13px;
   font-size: 13px;
   font-weight: 600;
 }
 
-.msg-row {
+/* Unified Stream Messages (Compact Bubbles + Clean Fic Blocks) */
+.msg-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  scroll-margin-top: 10px;
 }
 
-.msg-user {
+.bubble-user {
   align-self: flex-end;
-  max-width: min(88%, 620px);
+  max-width: min(82%, 520px);
   background: var(--accent);
   color: #ffffff;
-  border-radius: 20px 20px 6px 20px;
-  padding: 12px 16px;
-  box-shadow: var(--shadow);
+  border-radius: 18px 18px 5px 18px;
+  padding: 10px 14px;
   font-size: 15px;
+  line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  box-shadow: var(--shadow);
 }
 
-.msg-bubble-ai {
+.fic-tag-pill {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.bubble-assistant {
   align-self: flex-start;
-  max-width: min(92%, 700px);
+  max-width: min(90%, 640px);
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 20px 20px 20px 6px;
+  border-radius: 18px 18px 18px 5px;
+  padding: 12px 15px;
+  font-size: 15px;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow);
+}
+
+.fic-stream-card {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 720px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
   padding: 14px 16px;
   box-shadow: var(--shadow);
-  font-size: 15px;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* Tumblr-style Fanfiction Post Card */
-.tumblr-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  max-width: 100%;
-}
-
-.tumblr-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface2);
-}
-
-.tumblr-blog {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.tumblr-avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
+.fic-heading {
+  font-size: 17px;
   font-weight: 800;
-  font-size: 12px;
-  flex-shrink: 0;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
 }
 
-.tumblr-handle {
-  font-size: 13px;
-  font-weight: 750;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.tumblr-sub {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.tumblr-title {
-  padding: 15px 18px 0;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-}
-
-.tumblr-body {
-  padding: 10px 18px 14px;
+.fic-prose {
   font-size: 15px;
-  line-height: 1.74;
+  line-height: 1.72;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
-.tumblr-tags {
+.scene-divider {
+  margin: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.fic-tags-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 0 18px 14px;
+  margin-top: 12px;
 }
 
-.tumblr-tag {
+.fic-tag {
   font-size: 12px;
   font-weight: 650;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
 }
 
-.tumblr-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--line);
-  background: var(--surface2);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.tumblr-actions {
+.msg-meta-row {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding-left: 4px;
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .mini-btn {
@@ -599,89 +493,95 @@ main {
   background: var(--surface);
   color: var(--text);
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 4px 10px;
+  font-size: 11px;
   font-weight: 650;
 }
 
-.attachments-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.att-media-img {
-  max-width: 230px;
-  max-height: 185px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  display: block;
-  object-fit: cover;
-}
-
-.att-media-vid {
-  max-width: 260px;
-  max-height: 195px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  display: block;
-  background: #000;
-}
-
-.att-file-pill {
+/* Animated Typing Indicator */
+.typing-bubble {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--surface2);
-  color: var(--text);
+  gap: 8px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  font-size: 12px;
+  border-radius: 18px 18px 18px 5px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
   font-weight: 600;
+  color: var(--muted);
 }
 
-/* Composer */
-.composer-box {
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: typingBounce 1.1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Composer + #fanfic Tag Toggle Right Above Input */
+.composer-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 10px 12px;
+  padding: 9px 11px;
   box-shadow: var(--shadow);
   flex-shrink: 0;
 }
 
-.staged-files {
+.composer-tags-bar {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
-.staged-files:empty {
-  display: none;
-}
-
-.staged-item {
+.fanfic-tag-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: var(--surface2);
+  gap: 6px;
   border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
   border-radius: 999px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 750;
 }
 
-.staged-item button {
-  border: 0;
-  background: transparent;
+.fanfic-tag-btn.is-on {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.composer-hint {
+  font-size: 12px;
   color: var(--muted);
-  font-weight: 800;
-  padding: 0 2px;
-  font-size: 16px;
 }
 
 .composer-row {
@@ -693,7 +593,7 @@ main {
 #chat-input {
   flex: 1;
   min-height: 44px;
-  max-height: 140px;
+  max-height: 132px;
   resize: none;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -705,21 +605,7 @@ main {
   line-height: 1.45;
 }
 
-.icon-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface2);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.send-circle {
+.send-btn {
   height: 44px;
   padding: 0 18px;
   border-radius: 999px;
@@ -731,88 +617,11 @@ main {
   flex-shrink: 0;
 }
 
-/* Training & Memory Scroll Container */
-.train-scroll {
-  flex: 1;
-  min-height: 0;
-  padding-bottom: 18px;
-}
-
-.panel-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 16px;
-  box-shadow: var(--shadow);
-  margin-bottom: 14px;
-}
-
-.panel-card h3 {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 750;
-}
-
-.panel-desc {
-  margin: 0 0 11px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.train-textarea {
-  width: 100%;
-  min-height: 120px;
-  resize: vertical;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 13px;
-  background: var(--surface2);
-  color: var(--text);
-  outline: none;
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.train-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 6px;
-}
-
-.primary-pill {
-  border: 0;
-  background: var(--accent);
-  color: #ffffff;
-  border-radius: 999px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.secondary-pill {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  border-radius: 999px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.status-note {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--muted);
-  min-height: 20px;
-  overflow-wrap: anywhere;
-}
-
-/* Modals */
-.modal-backdrop {
+/* Slide-over / Modal Drawers */
+.drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 16, 24, 0.58);
+  background: rgba(15, 16, 24, 0.56);
   display: none;
   align-items: center;
   justify-content: center;
@@ -820,233 +629,233 @@ main {
   z-index: 60;
 }
 
-.modal-backdrop.show {
+.drawer-backdrop.show {
   display: flex;
 }
 
-.modal {
-  width: min(100%, 480px);
+.drawer-card {
+  width: min(100%, 500px);
+  max-height: 86dvh;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 22px;
-  padding: 20px;
+  padding: 18px;
   box-shadow: var(--shadow);
-  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-.modal h3 {
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.drawer-card h3 {
   margin: 0 0 6px;
   font-size: 18px;
   letter-spacing: -0.4px;
 }
 
-.modal p {
+.drawer-card p {
   margin: 0 0 12px;
   font-size: 13px;
   color: var(--muted);
 }
 
-.modal label {
+.drawer-card label {
   display: block;
   font-size: 13px;
   font-weight: 650;
   margin-bottom: 5px;
 }
 
-.modal input[type="password"],
-.modal input[type="text"],
-.modal select {
+.drawer-card textarea,
+.drawer-card input[type="password"],
+.drawer-card input[type="text"] {
   width: 100%;
   border: 1px solid var(--line);
   background: var(--surface2);
   color: var(--text);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 10px 12px;
   font-size: 16px;
   outline: none;
   margin-bottom: 10px;
 }
 
-.code-snippet-box {
+.drawer-card textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.code-box {
   background: var(--surface2);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 12px;
+  padding: 11px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.48;
   white-space: pre;
   overflow-x: auto;
-  margin: 8px 0 12px;
-  color: var(--text);
+  margin: 6px 0 10px;
 }
 
 .steps-list {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   padding-left: 18px;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .steps-list li {
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
-.modal-row {
+.drawer-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
-@media (max-width: 520px) {
-  main {
-    padding: 12px;
-  }
-  .topbar {
-    padding: 8px 12px;
-  }
-  .nav {
-    padding: 8px 12px;
-  }
-  .theme-select, .model-select {
-    max-width: 150px;
-  }
+.primary-pill {
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.secondary-pill {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.status-note {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 18px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
-<body class="theme-system">
+<body class="theme-light">
 
 <!-- Launch Splash Screen -->
 <div id="splash-screen" aria-hidden="true">
   <div class="splash-badge">FS</div>
   <div class="splash-title">ficstudio.</div>
-  <div class="splash-sub">loading your drafts &amp; canon...</div>
+  <div class="splash-sub">unified chat &amp; fanfic stream</div>
 </div>
 
-<!-- Top Bubble Toast -->
+<!-- Top Toast Notification -->
 <div id="save-toast" class="save-toast" role="status" aria-live="polite">
   <span class="bubble-dot"></span>
-  <span id="save-toast-text">Project saved</span>
+  <span id="save-toast-text">Saved</span>
 </div>
 
 <div class="app">
   <header class="topbar">
     <div class="brand">ficstudio<span>.</span></div>
     <div class="top-actions">
-      <select id="theme-picker" class="theme-select" aria-label="App theme" onchange="setAppTheme(this.value)">
-        <option value="system">Match device</option>
+      <select id="theme-picker" class="theme-select" aria-label="Theme" onchange="setThemePref(this.value)">
+        <option value="system">Match Device</option>
         <option value="light">Light</option>
-        <option value="lavender">Lavender</option>
-        <option value="blush">Blush</option>
-        <option value="mint">Mint</option>
+        <option value="pastel">Pastel</option>
         <option value="dark">Dark</option>
       </select>
-      <button class="pill-btn bubbly" type="button" onclick="openInstallModal()">Home Screen</button>
-      <button id="api-modal-btn" class="pill-btn bubbly" type="button" onclick="openApiModal()">API Key</button>
+      <button class="pill-btn bubbly" type="button" onclick="openModal('pwa-modal')">PWA</button>
+      <button id="api-btn" class="pill-btn bubbly" type="button" onclick="openModal('api-modal')">API Key</button>
     </div>
   </header>
 
-  <nav class="nav">
-    <div class="nav-tabs">
-      <button id="tab-chat" class="bubbly active" type="button" onclick="switchTab('chat')">Chat</button>
-      <button id="tab-train" class="bubbly" type="button" onclick="switchTab('train')">Train &amp; Memory</button>
+  <div class="subbar">
+    <div id="memory-summary" class="subbar-status">Model: gemini-4-hydrogen · Memory: empty</div>
+    <div class="subbar-actions">
+      <button class="ghost-pill bubbly" type="button" onclick="openModal('memory-modal')">Train &amp; Memory</button>
+      <button class="ghost-pill bubbly" type="button" onclick="clearStream()">Clear</button>
     </div>
-    <select id="model-picker" class="model-select" aria-label="Gemini model" onchange="setSelectedModel(this.value)">
-      <option value="gemini-3.8-flash" selected>gemini-3.8-flash</option>
-      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-      <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-      <option value="gemini-4-argon">gemini-4-argon</option>
-      <option value="gemini-4-carbon">gemini-4-carbon</option>
-      <option value="gemini-4-neon">gemini-4-neon</option>
-    </select>
-  </nav>
+  </div>
 
   <main>
-    <!-- CHAT WORKSPACE -->
-    <section id="view-chat" class="view active">
-      <div class="chat-toolbar">
-        <div class="mode-toggle" role="group" aria-label="Response style">
-          <button id="mode-tumblr" class="bubbly active" type="button" onclick="setDisplayMode('tumblr')">Tumblr Fic Card</button>
-          <button id="mode-bubble" class="bubbly" type="button" onclick="setDisplayMode('bubble')">Chat Bubble</button>
-        </div>
-        <button class="ghost-pill bubbly" type="button" onclick="clearChat()">Clear chat</button>
+    <div id="feed-stream" class="feed-stream scroll-area"></div>
+
+    <div class="composer-wrap">
+      <div class="composer-tags-bar">
+        <button id="fanfic-toggle-btn" class="fanfic-tag-btn bubbly" type="button" aria-pressed="false" onclick="toggleFanficTag()">
+          <span>#fanfic</span>
+          <span id="fanfic-state-label">OFF (Chat)</span>
+        </button>
+        <span id="composer-mode-hint" class="composer-hint">Normal chat—ask questions or plan a scene</span>
       </div>
-
-      <div id="chat-stream" class="chat-stream scroll-area"></div>
-
-      <div class="composer-box">
-        <div id="staged-files" class="staged-files"></div>
-        <div class="composer-row">
-          <input id="file-picker" type="file" multiple accept="image/*,video/*,.txt,.md,.json,.csv" style="display:none" onchange="handleFileSelection(this.files)">
-          <button class="icon-circle bubbly" type="button" title="Attach image, video, or text file" aria-label="Attach file" onclick="document.getElementById('file-picker').click()">＋</button>
-          <textarea id="chat-input" rows="1" placeholder="Ask for a scene, drop a prompt, or attach mood media..." onkeydown="handleComposerKey(event)" oninput="autoResizeTextarea(this)"></textarea>
-          <button id="send-btn" class="send-circle bubbly" type="button" onclick="sendMessage()">Send</button>
-        </div>
+      <div class="composer-row">
+        <textarea id="chat-input" rows="1" placeholder="Say hi, talk about a fandom, or toggle #fanfic..." onkeydown="handleInputKey(event)" oninput="autoResize(this)"></textarea>
+        <button id="send-btn" class="send-btn bubbly" type="button" onclick="sendMessage()">Send</button>
       </div>
-    </section>
-
-    <!-- TRAINING & MEMORY WORKSPACE -->
-    <section id="view-train" class="view">
-      <div class="train-scroll scroll-area">
-        <div class="panel-card">
-          <h3>Style Rules</h3>
-          <p class="panel-desc">Define POV, pacing, dialogue rhythm, emotional tone, and tropes or phrases to avoid.</p>
-          <textarea id="style-rules-input" class="train-textarea" placeholder="Example: Third-person limited, slow-burn tension, natural banter, crisp paragraph breaks, avoid purple prose."></textarea>
-        </div>
-
-        <div class="panel-card">
-          <h3>Writing Samples (Few-Shot Voice)</h3>
-          <p class="panel-desc">Paste short scenes or excerpts written in the voice you want FicStudio to match.</p>
-          <textarea id="writing-samples-input" class="train-textarea" placeholder="Paste 1-3 short example scenes here..."></textarea>
-        </div>
-
-        <div class="panel-card">
-          <h3>Lore &amp; Canon Memory</h3>
-          <p class="panel-desc">Keep character personalities, canon details, relationship dynamics, and active plot beats handy.</p>
-          <textarea id="lore-memory-input" class="train-textarea" placeholder="Characters, canon facts, setting rules, and current plot threads..."></textarea>
-        </div>
-
-        <div class="train-actions">
-          <button class="primary-pill bubbly" type="button" onclick="saveTrainingData(true)">Save training &amp; memory</button>
-          <button id="distill-btn" class="secondary-pill bubbly" type="button" onclick="distillChatIntoMemory()">Distill Chat into Memory</button>
-        </div>
-        <div id="train-status" class="status-note"></div>
-      </div>
-    </section>
+    </div>
   </main>
 </div>
 
-<!-- ADD TO HOME SCREEN & GITHUB PAGES PWA MODAL -->
-<div id="install-modal" class="modal-backdrop" onclick="if(event.target===this)closeInstallModal()">
-  <div class="modal scroll-area">
-    <h3>Add to Home Screen &amp; PWA Setup</h3>
-    <p>iOS Safari does not allow websites to trigger an automatic install popup, so adding FicStudio to your Home Screen takes a quick manual tap—and adding <code>manifest.json</code> + <code>sw.js</code> in your GitHub repo completes standalone PWA mode.</p>
+<!-- TRAIN & MEMORY PANEL -->
+<div id="memory-modal" class="drawer-backdrop" onclick="if(event.target===this)closeModal('memory-modal')">
+  <div class="drawer-card">
+    <h3>Train &amp; Memory</h3>
+    <p>Saved locally on your device and injected into FicStudio prompts for consistent voice, canon, and world details.</p>
+    <div class="drawer-body scroll-area">
+      <label for="canon-input">Canon, Characters &amp; World Notes</label>
+      <textarea id="canon-input" placeholder="Character voices, relationships, setting rules, active plot beats..."></textarea>
 
-    <ol class="steps-list">
-      <li>Open your live <strong>GitHub Pages</strong> URL in <strong>Safari</strong> on iPhone.</li>
-      <li>Tap the <strong>Share</strong> button (square with up arrow) in Safari.</li>
-      <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
-    </ol>
+      <label for="style-input">Voice &amp; Formatting Preferences</label>
+      <textarea id="style-input" placeholder="POV, tone, pacing, or phrasing you like or want to avoid..."></textarea>
+      <div id="memory-status" class="status-note"></div>
+    </div>
+    <div class="drawer-actions">
+      <button class="secondary-pill bubbly" type="button" onclick="closeModal('memory-modal')">Close</button>
+      <button class="primary-pill bubbly" type="button" onclick="saveMemory()">Save Memory</button>
+    </div>
+  </div>
+</div>
 
-    <label>Repo file 1: <code>manifest.json</code> (same folder as index.html)</label>
-    <div class="code-snippet-box" id="snippet-manifest">{
+<!-- PWA & GITHUB PAGES SETUP MODAL -->
+<div id="pwa-modal" class="drawer-backdrop" onclick="if(event.target===this)closeModal('pwa-modal')">
+  <div class="drawer-card">
+    <h3>iPhone Home Screen &amp; GitHub Pages</h3>
+    <p>Safari does not auto-trigger an install prompt on iOS, so adding FicStudio to your Home Screen uses Safari's Share menu alongside <code>manifest.json</code> and <code>sw.js</code> in your repo.</p>
+    <div class="drawer-body scroll-area">
+      <ol class="steps-list">
+        <li>Open your GitHub Pages site URL in <strong>Safari</strong> on iPhone.</li>
+        <li>Tap <strong>Share</strong> (square with up arrow) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+        <li>Add <code>manifest.json</code> and <code>sw.js</code> in the same repo folder as <code>index.html</code>.</li>
+      </ol>
+
+      <label><code>manifest.json</code></label>
+      <div class="code-box" id="code-manifest">{
   "name": "FicStudio",
   "short_name": "FicStudio",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7f7f5",
-  "theme_color": "#8278d9",
+  "background_color": "#f6f5f2",
+  "theme_color": "#7f74d8",
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }</div>
-    <button class="secondary-pill bubbly" type="button" onclick="copySnippet('snippet-manifest', 'manifest.json copied')">Copy manifest.json</button>
+      <button class="secondary-pill bubbly" type="button" onclick="copyTextFromId('code-manifest', 'manifest.json copied')">Copy manifest.json</button>
 
-    <label style="margin-top:12px">Repo file 2: <code>sw.js</code> (basic offline/cache worker)</label>
-    <div class="code-snippet-box" id="snippet-sw">const CACHE = "ficstudio-v1";
+      <label style="margin-top:10px"><code>sw.js</code></label>
+      <div class="code-box" id="code-sw">const CACHE = "ficstudio-v1";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.json"])));
 });
@@ -1054,539 +863,248 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });</div>
-    <button class="secondary-pill bubbly" type="button" onclick="copySnippet('snippet-sw', 'sw.js copied')">Copy sw.js</button>
-
-    <div class="modal-row">
-      <button class="primary-pill bubbly" type="button" onclick="closeInstallModal()">Done</button>
+      <button class="secondary-pill bubbly" type="button" onclick="copyTextFromId('code-sw', 'sw.js copied')">Copy sw.js</button>
+    </div>
+    <div class="drawer-actions">
+      <button class="primary-pill bubbly" type="button" onclick="closeModal('pwa-modal')">Done</button>
     </div>
   </div>
 </div>
 
-<!-- API KEY & FALLBACK PROVIDER MODAL -->
-<div id="api-modal" class="modal-backdrop" onclick="if(event.target===this)closeApiModal()">
-  <div class="modal scroll-area">
-    <h3>API Keys &amp; Backup</h3>
-    <p>Keys are saved locally in your browser on this device. If Gemini hits a 503 high-demand spike or daily cap, FicStudio automatically retries and can optionally fall back to an OpenAI-compatible text endpoint (such as Groq or OpenRouter).</p>
-
-    <label for="api-key-input">Gemini API Key (Primary)</label>
-    <input id="api-key-input" type="password" placeholder="Paste Gemini key (AIza...)" autocomplete="off">
-
-    <label for="fallback-provider-select">Optional Text Fallback Provider (on 503 / 429)</label>
-    <select id="fallback-provider-select">
-      <option value="none">None (Gemini retry + fallback models only)</option>
-      <option value="groq">Groq (OpenAI-compatible free tier)</option>
-      <option value="openrouter">OpenRouter (OpenAI-compatible :free models)</option>
-    </select>
-
-    <label for="fallback-key-input">Fallback API Key (Optional)</label>
-    <input id="fallback-key-input" type="password" placeholder="Paste Groq or OpenRouter key (optional)" autocomplete="off">
-
-    <label for="fallback-model-input">Fallback Model ID (Optional)</label>
-    <input id="fallback-model-input" type="text" placeholder="e.g. llama-3.3-70b-versatile or openrouter/free">
-
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="primary-pill bubbly" type="button" onclick="saveApiSettings()">Save settings</button>
-      <button class="secondary-pill bubbly" type="button" onclick="testApiConnection()">Test Gemini</button>
+<!-- API KEY MODAL -->
+<div id="api-modal" class="drawer-backdrop" onclick="if(event.target===this)closeModal('api-modal')">
+  <div class="drawer-card">
+    <h3>Gemini API Key</h3>
+    <p>Stored locally in your browser. Primary model: <code>gemini-4-hydrogen</code> with automatic retry and fallback to <code>gemini-3.5-flash-lite</code> on transient <code>503</code> or quota errors.</p>
+    <div class="drawer-body scroll-area">
+      <label for="api-key-input">Gemini API Key</label>
+      <input id="api-key-input" type="password" placeholder="Paste Gemini API key (AIza...)" autocomplete="off">
+      <div id="api-status" class="status-note"></div>
     </div>
-    <div id="api-status" class="status-note"></div>
-
-    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
-    <p style="margin-bottom:8px">Back up or restore your training rules, memory, and chat history as JSON.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="secondary-pill bubbly" type="button" onclick="exportAllJson()">Export JSON</button>
-      <button class="secondary-pill bubbly" type="button" onclick="document.getElementById('import-json-input').click()">Import JSON</button>
-      <input id="import-json-input" type="file" accept=".json,application/json" style="display:none" onchange="importAllJson(this.files)">
-    </div>
-
-    <div class="modal-row">
-      <button class="secondary-pill bubbly" type="button" onclick="closeApiModal()">Close</button>
+    <div class="drawer-actions">
+      <button class="secondary-pill bubbly" type="button" onclick="closeModal('api-modal')">Cancel</button>
+      <button class="primary-pill bubbly" type="button" onclick="saveApiKey()">Save Key</button>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEYS = {
-  apiKey: "ficstudio_gemini_api_key_v1",
-  fallbackProvider: "ficstudio_fallback_provider_v1",
-  fallbackKey: "ficstudio_fallback_key_v1",
-  fallbackModel: "ficstudio_fallback_model_v1",
-  model: "ficstudio_model_v1",
-  theme: "ficstudio_theme_v1",
-  displayMode: "ficstudio_display_mode_v1",
-  styleRules: "ficstudio_style_rules_v1",
-  writingSamples: "ficstudio_writing_samples_v1",
-  loreMemory: "ficstudio_lore_memory_v1",
-  messages: "ficstudio_messages_v1"
+const PRIMARY_MODEL = "gemini-4-hydrogen";
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+
+const KEYS = {
+  apiKey: "ficstudio_key_v2",
+  theme: "ficstudio_theme_v2",
+  canon: "ficstudio_canon_v2",
+  style: "ficstudio_style_v2",
+  messages: "ficstudio_messages_v2"
 };
 
-let state = {
-  apiKey: localStorage.getItem(STORAGE_KEYS.apiKey) || "",
-  fallbackProvider: localStorage.getItem(STORAGE_KEYS.fallbackProvider) || "none",
-  fallbackKey: localStorage.getItem(STORAGE_KEYS.fallbackKey) || "",
-  fallbackModel: localStorage.getItem(STORAGE_KEYS.fallbackModel) || "",
-  model: localStorage.getItem(STORAGE_KEYS.model) || "gemini-3.8-flash",
-  theme: localStorage.getItem(STORAGE_KEYS.theme) || "system",
-  displayMode: localStorage.getItem(STORAGE_KEYS.displayMode) || "tumblr",
-  styleRules: localStorage.getItem(STORAGE_KEYS.styleRules) || "",
-  writingSamples: localStorage.getItem(STORAGE_KEYS.writingSamples) || "",
-  loreMemory: localStorage.getItem(STORAGE_KEYS.loreMemory) || "",
+const state = {
+  apiKey: localStorage.getItem(KEYS.apiKey) || "",
+  theme: localStorage.getItem(KEYS.theme) || "system",
+  canon: localStorage.getItem(KEYS.canon) || "",
+  style: localStorage.getItem(KEYS.style) || "",
   messages: [],
-  stagedFiles: [],
-  isSending: false
+  fanficTagActive: false,
+  isGenerating: false
 };
 
 try {
-  const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || "[]");
-  if (Array.isArray(parsed)) state.messages = parsed;
-} catch (err) {
+  const savedMsgs = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
+  if (Array.isArray(savedMsgs)) state.messages = savedMsgs;
+} catch (e) {
   state.messages = [];
 }
 
-/* SPLASH SCREEN */
+/* SPLASH & TOAST */
 function dismissSplash() {
-  const splash = document.getElementById("splash-screen");
-  if (!splash) return;
-  setTimeout(() => {
-    splash.classList.add("is-hidden");
-  }, 550);
+  const el = document.getElementById("splash-screen");
+  if (!el) return;
+  setTimeout(() => el.classList.add("is-hidden"), 450);
 }
 
-/* BUBBLY TAP + TOP TOAST (DISMISSES ON SCROLL) */
 let toastTimer = null;
-let toastHideTimer = null;
+let toastLeaveTimer = null;
 
-function hideToast(immediate = false) {
+function dismissToast(instant = false) {
   const toast = document.getElementById("save-toast");
   if (!toast) return;
   clearTimeout(toastTimer);
-  clearTimeout(toastHideTimer);
+  clearTimeout(toastLeaveTimer);
   if (!toast.classList.contains("is-showing") && !toast.classList.contains("is-leaving")) return;
-  if (immediate) {
+  if (instant) {
     toast.classList.remove("is-showing", "is-leaving");
     return;
   }
   toast.classList.remove("is-showing");
   toast.classList.add("is-leaving");
-  toastHideTimer = setTimeout(() => toast.classList.remove("is-leaving"), 280);
+  toastLeaveTimer = setTimeout(() => toast.classList.remove("is-leaving"), 260);
 }
 
-function showSavedToast(label = "Project saved") {
+function showToast(msg = "Saved") {
   const toast = document.getElementById("save-toast");
   const text = document.getElementById("save-toast-text");
   if (!toast || !text) return;
-  text.textContent = label;
+  text.textContent = msg;
   clearTimeout(toastTimer);
-  clearTimeout(toastHideTimer);
-  toast.classList.remove("is-leaving", "is-showing");
+  clearTimeout(toastLeaveTimer);
+  toast.classList.remove("is-showing", "is-leaving");
   void toast.offsetWidth;
   toast.classList.add("is-showing");
-  toastTimer = setTimeout(() => hideToast(false), 1800);
+  toastTimer = setTimeout(() => dismissToast(false), 1700);
 }
 
 document.addEventListener("click", (e) => {
-  const btn = e.target && e.target.closest ? e.target.closest(".bubbly") : null;
-  if (!btn) return;
-  btn.classList.remove("is-bubbling");
-  void btn.offsetWidth;
-  btn.classList.add("is-bubbling");
-  setTimeout(() => btn.classList.remove("is-bubbling"), 175);
+  const target = e.target && e.target.closest ? e.target.closest(".bubbly") : null;
+  if (!target) return;
+  target.classList.remove("is-bubbling");
+  void target.offsetWidth;
+  target.classList.add("is-bubbling");
+  setTimeout(() => target.classList.remove("is-bubbling"), 170);
 });
 
-window.addEventListener("scroll", () => hideToast(true), { passive: true });
-document.addEventListener("scroll", () => hideToast(true), { passive: true, capture: true });
+window.addEventListener("scroll", () => dismissToast(true), { passive: true });
+document.addEventListener("scroll", () => dismissToast(true), { passive: true, capture: true });
 
-/* THEME (INCLUDING MATCH-DEVICE SYSTEM THEME) */
-const systemDarkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+/* THEME (LIGHT / PASTEL / DARK / MATCH DEVICE) */
+const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
-function resolveThemeClass(pref) {
-  if (pref === "system") {
-    return systemDarkQuery && systemDarkQuery.matches ? "theme-dark" : "theme-light";
+function applyTheme() {
+  let active = state.theme;
+  if (active === "system") {
+    active = mqDark && mqDark.matches ? "dark" : "light";
   }
-  const allowed = ["light", "lavender", "blush", "mint", "dark"];
-  return "theme-" + (allowed.includes(pref) ? pref : "light");
-}
-
-function applyThemeToDom() {
-  document.body.className = resolveThemeClass(state.theme);
+  if (!["light", "pastel", "dark"].includes(active)) active = "light";
+  document.body.className = "theme-" + active;
   const picker = document.getElementById("theme-picker");
   if (picker) picker.value = state.theme;
 }
 
-function setAppTheme(theme, notify = true) {
-  const allowed = ["system", "light", "lavender", "blush", "mint", "dark"];
-  state.theme = allowed.includes(theme) ? theme : "system";
-  localStorage.setItem(STORAGE_KEYS.theme, state.theme);
-  applyThemeToDom();
-  if (notify) showSavedToast("Project saved");
+function setThemePref(val) {
+  state.theme = ["system", "light", "pastel", "dark"].includes(val) ? val : "system";
+  localStorage.setItem(KEYS.theme, state.theme);
+  applyTheme();
+  showToast("Theme updated");
 }
 
-if (systemDarkQuery) {
-  const handleSystemChange = () => {
-    if (state.theme === "system") applyThemeToDom();
+if (mqDark) {
+  const onSysChange = () => {
+    if (state.theme === "system") applyTheme();
   };
-  if (systemDarkQuery.addEventListener) {
-    systemDarkQuery.addEventListener("change", handleSystemChange);
-  } else if (systemDarkQuery.addListener) {
-    systemDarkQuery.addListener(handleSystemChange);
+  if (mqDark.addEventListener) mqDark.addEventListener("change", onSysChange);
+  else if (mqDark.addListener) mqDark.addListener(onSysChange);
+}
+
+/* MODALS & CLIPBOARD */
+function openModal(id) {
+  if (id === "memory-modal") {
+    document.getElementById("canon-input").value = state.canon;
+    document.getElementById("style-input").value = state.style;
+    document.getElementById("memory-status").textContent = "";
   }
+  if (id === "api-modal") {
+    document.getElementById("api-key-input").value = state.apiKey;
+    document.getElementById("api-status").textContent = state.apiKey ? "Key saved locally." : "No API key set yet.";
+  }
+  document.getElementById(id).classList.add("show");
 }
 
-/* NAVIGATION & DISPLAY MODE */
-function switchTab(tab) {
-  const isChat = tab === "chat";
-  document.getElementById("view-chat").classList.toggle("active", isChat);
-  document.getElementById("view-train").classList.toggle("active", !isChat);
-  document.getElementById("tab-chat").classList.toggle("active", isChat);
-  document.getElementById("tab-train").classList.toggle("active", !isChat);
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
 }
 
-function setSelectedModel(model) {
-  state.model = model || "gemini-3.8-flash";
-  document.getElementById("model-picker").value = state.model;
-  localStorage.setItem(STORAGE_KEYS.model, state.model);
-  showSavedToast("Project saved");
-}
-
-function setDisplayMode(mode) {
-  state.displayMode = mode === "bubble" ? "bubble" : "tumblr";
-  localStorage.setItem(STORAGE_KEYS.displayMode, state.displayMode);
-  document.getElementById("mode-tumblr").classList.toggle("active", state.displayMode === "tumblr");
-  document.getElementById("mode-bubble").classList.toggle("active", state.displayMode === "bubble");
-  renderChat();
-}
-
-/* INSTALL / PWA MODAL */
-function openInstallModal() {
-  document.getElementById("install-modal").classList.add("show");
-}
-
-function closeInstallModal() {
-  document.getElementById("install-modal").classList.remove("show");
-}
-
-function copySnippet(elementId, toastLabel) {
-  const el = document.getElementById(elementId);
+function copyTextFromId(id, label) {
+  const el = document.getElementById(id);
   if (!el) return;
-  const temp = document.createElement("textarea");
-  temp.value = el.textContent || "";
-  temp.style.position = "fixed";
-  temp.style.opacity = "0";
-  document.body.appendChild(temp);
-  temp.select();
-  try { document.execCommand("copy"); } catch (err) {}
-  temp.remove();
-  showSavedToast(toastLabel || "Copied");
+  const ta = document.createElement("textarea");
+  ta.value = el.textContent || "";
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  showToast(label || "Copied");
 }
 
-/* API SETTINGS & JSON BACKUP */
-function updateApiButtonBadge() {
-  const btn = document.getElementById("api-modal-btn");
+/* MEMORY & API KEY */
+function refreshSummary() {
+  const hasMem = Boolean(state.canon.trim() || state.style.trim());
+  document.getElementById("memory-summary").textContent =
+    `Model: ${PRIMARY_MODEL} · Memory: ${hasMem ? "active" : "empty"}`;
+}
+
+function saveMemory() {
+  state.canon = document.getElementById("canon-input").value;
+  state.style = document.getElementById("style-input").value;
+  localStorage.setItem(KEYS.canon, state.canon);
+  localStorage.setItem(KEYS.style, state.style);
+  refreshSummary();
+  document.getElementById("memory-status").textContent = "Saved canon and style memory.";
+  showToast("Memory saved");
+}
+
+function refreshApiBtn() {
+  const btn = document.getElementById("api-btn");
   if (!btn) return;
-  if (state.apiKey) {
-    btn.textContent = "API Key ✓";
-    btn.classList.add("active-key");
-  } else {
-    btn.textContent = "API Key";
-    btn.classList.remove("active-key");
-  }
+  btn.textContent = state.apiKey ? "API Key ✓" : "API Key";
+  btn.classList.toggle("active-key", Boolean(state.apiKey));
 }
 
-function openApiModal() {
-  document.getElementById("api-key-input").value = state.apiKey;
-  document.getElementById("fallback-provider-select").value = state.fallbackProvider;
-  document.getElementById("fallback-key-input").value = state.fallbackKey;
-  document.getElementById("fallback-model-input").value = state.fallbackModel;
-  document.getElementById("api-status").textContent = state.apiKey ? "Gemini key saved locally." : "No Gemini key saved yet.";
-  document.getElementById("api-modal").classList.add("show");
-}
-
-function closeApiModal() {
-  document.getElementById("api-modal").classList.remove("show");
-}
-
-function saveApiSettings() {
+function saveApiKey() {
   state.apiKey = document.getElementById("api-key-input").value.trim();
-  state.fallbackProvider = document.getElementById("fallback-provider-select").value;
-  state.fallbackKey = document.getElementById("fallback-key-input").value.trim();
-  state.fallbackModel = document.getElementById("fallback-model-input").value.trim();
-
-  localStorage.setItem(STORAGE_KEYS.apiKey, state.apiKey);
-  localStorage.setItem(STORAGE_KEYS.fallbackProvider, state.fallbackProvider);
-  localStorage.setItem(STORAGE_KEYS.fallbackKey, state.fallbackKey);
-  localStorage.setItem(STORAGE_KEYS.fallbackModel, state.fallbackModel);
-
-  updateApiButtonBadge();
-  document.getElementById("api-status").textContent = "Saved API settings locally.";
-  showSavedToast("Project saved");
+  localStorage.setItem(KEYS.apiKey, state.apiKey);
+  refreshApiBtn();
+  document.getElementById("api-status").textContent = state.apiKey ? "Saved locally." : "Cleared API key.";
+  showToast("API key saved");
+  if (state.apiKey) setTimeout(() => closeModal("api-modal"), 220);
 }
 
-async function testApiConnection() {
-  const key = document.getElementById("api-key-input").value.trim() || state.apiKey;
-  const statusEl = document.getElementById("api-status");
-  if (!key) {
-    statusEl.textContent = "Enter a Gemini API key first.";
-    return;
-  }
-  statusEl.textContent = "Testing " + state.model + "...";
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(key)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: "Reply with just: OK" }] }]
-        })
-      }
-    );
-    const data = await res.json();
-    if (!res.ok) {
-      statusEl.textContent = "Error (" + res.status + "): " + (data.error?.message || "Request failed");
-      return;
-    }
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "OK";
-    statusEl.textContent = "Connected! Reply: " + reply.trim();
-  } catch (err) {
-    statusEl.textContent = "Network error while testing Gemini API.";
-  }
+/* #FANFIC TOGGLE */
+function toggleFanficTag() {
+  state.fanficTagActive = !state.fanficTagActive;
+  const btn = document.getElementById("fanfic-toggle-btn");
+  const label = document.getElementById("fanfic-state-label");
+  const hint = document.getElementById("composer-mode-hint");
+  const input = document.getElementById("chat-input");
+
+  btn.classList.toggle("is-on", state.fanficTagActive);
+  btn.setAttribute("aria-pressed", String(state.fanficTagActive));
+  label.textContent = state.fanficTagActive ? "ON (Fic)" : "OFF (Chat)";
+  hint.textContent = state.fanficTagActive
+    ? "#fanfic active—will generate a story with scene breaks & tags"
+    : "Normal chat—ask questions or plan a scene";
+  input.placeholder = state.fanficTagActive
+    ? "Describe characters, pairing, setting, or vibe for the fic..."
+    : "Say hi, talk about a fandom, or toggle #fanfic...";
 }
 
-function exportAllJson() {
-  syncTrainingInputsToState();
-  const payload = {
-    app: "FicStudio",
-    exportedAt: new Date().toISOString(),
-    model: state.model,
-    theme: state.theme,
-    displayMode: state.displayMode,
-    fallback: {
-      provider: state.fallbackProvider,
-      model: state.fallbackModel
-    },
-    training: {
-      styleRules: state.styleRules,
-      writingSamples: state.writingSamples,
-      loreMemory: state.loreMemory
-    },
-    messages: state.messages
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "ficstudio-backup.json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showSavedToast("Project saved");
-}
-
-function importAllJson(fileList) {
-  const file = fileList && fileList[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result || "{}"));
-      if (parsed.training) {
-        state.styleRules = parsed.training.styleRules || "";
-        state.writingSamples = parsed.training.writingSamples || "";
-        state.loreMemory = parsed.training.loreMemory || "";
-      }
-      if (Array.isArray(parsed.messages)) {
-        state.messages = parsed.messages;
-      }
-      if (parsed.model) {
-        state.model = parsed.model;
-        document.getElementById("model-picker").value = state.model;
-        localStorage.setItem(STORAGE_KEYS.model, state.model);
-      }
-      if (parsed.theme) setAppTheme(parsed.theme, false);
-      if (parsed.displayMode) setDisplayMode(parsed.displayMode);
-
-      persistTraining();
-      persistMessages();
-      populateTrainingInputs();
-      renderChat();
-      document.getElementById("api-status").textContent = "Imported JSON backup.";
-      showSavedToast("Project saved");
-    } catch (err) {
-      document.getElementById("api-status").textContent = "Invalid JSON backup file.";
-    }
-  };
-  reader.readAsText(file);
-  document.getElementById("import-json-input").value = "";
-}
-
-/* TRAINING & MEMORY */
-function populateTrainingInputs() {
-  document.getElementById("style-rules-input").value = state.styleRules;
-  document.getElementById("writing-samples-input").value = state.writingSamples;
-  document.getElementById("lore-memory-input").value = state.loreMemory;
-}
-
-function syncTrainingInputsToState() {
-  state.styleRules = document.getElementById("style-rules-input").value;
-  state.writingSamples = document.getElementById("writing-samples-input").value;
-  state.loreMemory = document.getElementById("lore-memory-input").value;
-}
-
-function persistTraining() {
-  localStorage.setItem(STORAGE_KEYS.styleRules, state.styleRules);
-  localStorage.setItem(STORAGE_KEYS.writingSamples, state.writingSamples);
-  localStorage.setItem(STORAGE_KEYS.loreMemory, state.loreMemory);
-}
-
-function saveTrainingData(notify = true) {
-  syncTrainingInputsToState();
-  persistTraining();
-  document.getElementById("train-status").textContent = "Saved style rules, writing samples, and canon memory.";
-  if (notify) showSavedToast("Project saved");
-}
-
-function buildSystemInstruction() {
-  syncTrainingInputsToState();
-  const sections = [
-    "You are FicStudio, a fanfiction and creative writing assistant following the user's style and canon notes.",
-    "For stories or scenes, format cleanly for a Tumblr fic post:\nLine 1: Title: <story or scene title>\nBody: <well-spaced paragraphs and natural dialogue>\nFinal line: Tags: #tag1 #tag2 #tag3 #tag4"
-  ];
-  if (state.styleRules.trim()) sections.push("STYLE RULES:\n" + state.styleRules.trim());
-  if (state.writingSamples.trim()) sections.push("WRITING SAMPLES (match voice and cadence without copying lines):\n" + state.writingSamples.trim());
-  if (state.loreMemory.trim()) sections.push("LORE & CANON MEMORY:\n" + state.loreMemory.trim());
-  return sections.join("\n\n");
-}
-
-async function distillChatIntoMemory() {
-  const statusEl = document.getElementById("train-status");
-  if (!state.apiKey) {
-    statusEl.textContent = "Add your Gemini API key first in the API Key button.";
-    return;
-  }
-  if (!state.messages.length) {
-    statusEl.textContent = "No messages in chat yet to distill.";
-    return;
-  }
-  statusEl.textContent = "Distilling recent chat into Lore & Canon Memory...";
-  try {
-    const transcript = state.messages
-      .slice(-16)
-      .map(m => `${m.role === "user" ? "User" : "FicStudio"}: ${m.text || ""}`)
-      .join("\n\n");
-
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: "Summarize key canon facts, character dynamics, settings, and plot events concisely. Merge cleanly with existing memory." }]
-          },
-          contents: [{
-            role: "user",
-            parts: [{ text: `Existing Lore Memory:\n${state.loreMemory || "(none)"}\n\nChat Transcript:\n${transcript}` }]
-          }]
-        })
-      }
-    );
-    const data = await res.json();
-    if (!res.ok) {
-      statusEl.textContent = "Could not distill: " + (data.error?.message || res.status);
-      return;
-    }
-    const updated = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (updated) {
-      state.loreMemory = updated;
-      document.getElementById("lore-memory-input").value = state.loreMemory;
-      persistTraining();
-      statusEl.textContent = "Updated Lore & Canon Memory.";
-      showSavedToast("Project saved");
-    }
-  } catch (err) {
-    statusEl.textContent = "Network error while distilling chat.";
-  }
-}
-
-/* FILE ATTACHMENTS */
-function handleFileSelection(fileList) {
-  const files = Array.from(fileList || []);
-  files.forEach((file) => {
-    const isText = file.type.startsWith("text/") || /\.(md|json|csv|txt)$/i.test(file.name);
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (isText) {
-        state.stagedFiles.push({
-          id: String(Date.now() + Math.random()),
-          name: file.name,
-          mimeType: file.type || "text/plain",
-          kind: "text",
-          textContent: String(reader.result || "").slice(0, 20000)
-        });
-      } else {
-        const dataUrl = String(reader.result || "");
-        const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
-        const kind = file.type.startsWith("video/") ? "video" : (file.type.startsWith("image/") ? "image" : "file");
-        state.stagedFiles.push({
-          id: String(Date.now() + Math.random()),
-          name: file.name,
-          mimeType: file.type || "application/octet-stream",
-          kind,
-          base64,
-          previewUrl: dataUrl
-        });
-      }
-      renderStagedFiles();
-    };
-    if (isText) {
-      reader.readAsText(file);
-    } else {
-      reader.readAsDataURL(file);
-    }
-  });
-  document.getElementById("file-picker").value = "";
-}
-
-function removeStagedFile(id) {
-  state.stagedFiles = state.stagedFiles.filter(f => f.id !== id);
-  renderStagedFiles();
-}
-
-function renderStagedFiles() {
-  const wrap = document.getElementById("staged-files");
-  if (!state.stagedFiles.length) {
-    wrap.innerHTML = "";
-    return;
-  }
-  wrap.innerHTML = state.stagedFiles.map(f => `
-    <span class="staged-item">
-      <span>${f.kind === "image" ? "🖼" : f.kind === "video" ? "🎬" : "📄"} ${escapeHTML(f.name)}</span>
-      <button type="button" aria-label="Remove attachment" onclick="removeStagedFile('${f.id}')">×</button>
-    </span>
-  `).join("");
-}
-
-/* CHAT & TUMBLR PARSER */
-function escapeHTML(s) {
-  return String(s || "").replace(/[&<>"']/g, c => ({
+/* STREAM RENDERING & GENTLE TOP-OF-MESSAGE SCROLL */
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
+  }[ch]));
 }
 
-function parseTumblrFic(rawText) {
+function parseFicOutput(rawText) {
   const lines = String(rawText || "").split(/\r?\n/);
   let title = "";
   let tags = [];
   const bodyLines = [];
 
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (i === 0 && /^title\s*:/i.test(line)) {
-      title = line.replace(/^title\s*:/i, "").trim();
+    const trimmed = lines[i].trim();
+    if (i === 0 && /^title\s*:/i.test(trimmed)) {
+      title = trimmed.replace(/^title\s*:/i, "").trim();
       continue;
     }
-    if (i === lines.length - 1 && /^tags?\s*:/i.test(line)) {
-      tags = line.replace(/^tags?\s*:/i, "").trim()
+    if (i === lines.length - 1 && /^tags?\s*:/i.test(trimmed)) {
+      tags = trimmed
+        .replace(/^tags?\s*:/i, "")
+        .trim()
         .split(/[\s,]+/)
-        .map(t => t.replace(/^#+/, "").trim())
+        .map((t) => t.replace(/^#+/, "").trim())
         .filter(Boolean);
       continue;
     }
@@ -1595,322 +1113,286 @@ function parseTumblrFic(rawText) {
 
   const body = bodyLines.join("\n").trim();
   if (!tags.length) {
-    const found = body.match(/#[A-Za-z0-9_-]{2,}/g);
-    if (found && found.length) tags = found.slice(0, 6).map(t => t.replace(/^#+/, ""));
+    const matches = body.match(/#[A-Za-z0-9_-]{2,}/g);
+    if (matches) tags = matches.slice(0, 6).map((t) => t.replace(/^#+/, ""));
   }
-  return { title: title || "Untitled Fic Draft", body, tags };
+  return { title, body, tags };
 }
 
-function renderAttachmentsHtml(attachments) {
-  if (!Array.isArray(attachments) || !attachments.length) return "";
-  return `<div class="attachments-strip">` + attachments.map(att => {
-    if (att.kind === "image" && att.previewUrl) {
-      return `<img class="att-media-img" src="${att.previewUrl}" alt="${escapeHTML(att.name)}">`;
-    }
-    if (att.kind === "video" && att.previewUrl) {
-      return `<video class="att-media-vid" src="${att.previewUrl}" controls playsinline></video>`;
-    }
-    return `<span class="att-file-pill">📄 ${escapeHTML(att.name)}</span>`;
-  }).join("") + `</div>`;
+function formatSceneBreaksHtml(text) {
+  const chunks = String(text || "").split(/\n\s*---+\s*\n/g);
+  return chunks.map((chunk) => `<div>${esc(chunk.trim())}</div>`).join(`<hr class="scene-divider">`);
 }
 
-function renderChat() {
-  const stream = document.getElementById("chat-stream");
-  if (!state.messages.length) {
+function renderStream(scrollTargetId = null) {
+  const stream = document.getElementById("feed-stream");
+  if (!state.messages.length && !state.isGenerating) {
     stream.innerHTML = `
       <div class="empty-state">
         <h2>Welcome to FicStudio</h2>
-        <p>Train your style &amp; canon memory in the next tab, add your Gemini API key above, and drop prompts or mood media here.</p>
+        <p>Chat normally without surprise stories—or tap <strong>#fanfic</strong> above the input bar when you want a scene with breaks and tags.</p>
         <div class="starter-chips">
-          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a slow-burn late-night kitchen scene with soft banter.')">Late-night kitchen scene</button>
-          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a dramatic reunion fic scene using our canon memory.')">Dramatic reunion</button>
-          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Give me 3 angst/comfort prompt ideas matching my style rules.')">Angst/comfort prompts</button>
+          <button class="chip bubbly" type="button" onclick="quickFill('hi', false)">Say "hi"</button>
+          <button class="chip bubbly" type="button" onclick="quickFill('SpongeBob', false)">Chat about SpongeBob</button>
+          <button class="chip bubbly" type="button" onclick="quickFill('Late night diner talk after a long shift', true)">#fanfic scene</button>
         </div>
       </div>
     `;
     return;
   }
 
-  stream.innerHTML = state.messages.map((m, idx) => {
+  const itemsHtml = state.messages.map((m, index) => {
+    const domId = "msg-item-" + index;
     if (m.role === "user") {
+      const badge = m.requestedFanfic ? `<span class="fic-tag-pill">#fanfic</span><br>` : "";
       return `
-        <div class="msg-row">
-          <div class="msg-user">
-            ${m.text ? `<div>${escapeHTML(m.text)}</div>` : ""}
-            ${renderAttachmentsHtml(m.attachments)}
-          </div>
+        <div id="${domId}" class="msg-item">
+          <div class="bubble-user">${badge}${esc(m.text)}</div>
         </div>
       `;
     }
 
-    if (state.displayMode === "bubble") {
+    if (m.isFic) {
+      const parsed = parseFicOutput(m.text);
+      const headingHtml = parsed.title ? `<div class="fic-heading">${esc(parsed.title)}</div>` : "";
+      const tagsHtml = parsed.tags.length
+        ? `<div class="fic-tags-row">${parsed.tags.map((t) => `<span class="fic-tag">#${esc(t)}</span>`).join("")}</div>`
+        : "";
       return `
-        <div class="msg-row">
-          <div class="msg-bubble-ai">${escapeHTML(m.text)}</div>
-          <div style="padding-left:6px">
-            <button class="mini-btn bubbly" type="button" onclick="copyAssistantText(${idx})">Copy</button>
+        <div id="${domId}" class="msg-item">
+          <article class="fic-stream-card">
+            ${headingHtml}
+            <div class="fic-prose">${formatSceneBreaksHtml(parsed.body || m.text)}</div>
+            ${tagsHtml}
+          </article>
+          <div class="msg-meta-row">
+            <span>${esc(m.model || PRIMARY_MODEL)}</span>
+            <button class="mini-btn bubbly" type="button" onclick="copyMessage(${index})">Copy</button>
           </div>
         </div>
       `;
     }
-
-    const parsed = parseTumblrFic(m.text);
-    const tagHtml = parsed.tags.length
-      ? `<div class="tumblr-tags">${parsed.tags.map(t => `<span class="tumblr-tag">#${escapeHTML(t)}</span>`).join("")}</div>`
-      : "";
 
     return `
-      <div class="msg-row">
-        <article class="tumblr-card">
-          <div class="tumblr-head">
-            <div class="tumblr-blog">
-              <div class="tumblr-avatar">FS</div>
-              <div>
-                <div class="tumblr-handle">@ficstudio</div>
-                <div class="tumblr-sub">${escapeHTML(m.model || state.model)}</div>
-              </div>
-            </div>
-            <span class="tumblr-sub">fic post</span>
-          </div>
-          <div class="tumblr-title">${escapeHTML(parsed.title)}</div>
-          <div class="tumblr-body">${escapeHTML(parsed.body)}</div>
-          ${tagHtml}
-          <div class="tumblr-foot">
-            <span>${escapeHTML(String(m.notes || 1))} notes</span>
-            <div class="tumblr-actions">
-              <button class="mini-btn bubbly" type="button" onclick="copyAssistantText(${idx})">Copy fic</button>
-            </div>
-          </div>
-        </article>
+      <div id="${domId}" class="msg-item">
+        <div class="bubble-assistant">${esc(m.text)}</div>
+        <div class="msg-meta-row">
+          <span>${esc(m.model || PRIMARY_MODEL)}</span>
+          <button class="mini-btn bubbly" type="button" onclick="copyMessage(${index})">Copy</button>
+        </div>
       </div>
     `;
   }).join("");
+
+  const typingHtml = state.isGenerating
+    ? `
+      <div id="typing-indicator" class="msg-item">
+        <div class="typing-bubble">
+          <span>FicStudio is typing</span>
+          <span class="typing-dots"><span></span><span></span><span></span></span>
+        </div>
+      </div>
+    `
+    : "";
+
+  stream.innerHTML = itemsHtml + typingHtml;
+
+  if (scrollTargetId) {
+    const targetEl = document.getElementById(scrollTargetId);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 }
 
-function useStarterPrompt(promptText) {
+function quickFill(text, withFanfic) {
+  if (Boolean(state.fanficTagActive) !== Boolean(withFanfic)) {
+    toggleFanficTag();
+  }
   const input = document.getElementById("chat-input");
-  input.value = promptText;
-  autoResizeTextarea(input);
+  input.value = text;
+  autoResize(input);
   input.focus();
 }
 
-function copyAssistantText(index) {
+function copyMessage(index) {
   const msg = state.messages[index];
   if (!msg || !msg.text) return;
-  const temp = document.createElement("textarea");
-  temp.value = msg.text;
-  temp.style.position = "fixed";
-  temp.style.opacity = "0";
-  document.body.appendChild(temp);
-  temp.select();
-  try { document.execCommand("copy"); } catch (err) {}
-  temp.remove();
-  showSavedToast("Copied to clipboard");
+  const ta = document.createElement("textarea");
+  ta.value = msg.text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  showToast("Copied");
 }
 
 function persistMessages() {
   try {
-    localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(state.messages));
-  } catch (err) {
-    const slim = state.messages.map(m => ({
-      ...m,
-      attachments: (m.attachments || []).map(a => ({
-        name: a.name, kind: a.kind, mimeType: a.mimeType, textContent: a.textContent
-      }))
-    }));
-    try { localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(slim)); } catch (e2) {}
-  }
+    localStorage.setItem(KEYS.messages, JSON.stringify(state.messages.slice(-60)));
+  } catch (e) {}
 }
 
-function clearChat() {
+function clearStream() {
   state.messages = [];
   persistMessages();
-  renderChat();
-  showSavedToast("Project saved");
+  renderStream();
+  showToast("Cleared");
 }
 
-function autoResizeTextarea(el) {
+function autoResize(el) {
   el.style.height = "auto";
-  el.style.height = Math.min(el.scrollHeight, 140) + "px";
+  el.style.height = Math.min(el.scrollHeight, 132) + "px";
 }
 
-function handleComposerKey(e) {
+function handleInputKey(e) {
   if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();
     sendMessage();
   }
 }
 
-/* RETRY + MODEL FALLBACK + OPTIONAL TEXT PROVIDER FALLBACK */
-async function callGeminiWithRetry(apiKey, preferredModel, systemInstructionText, contents) {
-  const fallbackPool = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
-  const modelsToTry = [preferredModel, ...fallbackPool.filter(m => m !== preferredModel)];
-  let lastErrorMessage = "Model temporarily unavailable.";
+/* SYSTEM PROMPT & GEMINI API (PRIMARY + FALLBACK ON 503/QUOTA) */
+function buildSystemPrompt(isFanficMode) {
+  const parts = [
+    "You are FicStudio, a conversational creative writing companion in a unified stream."
+  ];
 
-  for (const modelName of modelsToTry) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  if (isFanficMode) {
+    parts.push(
+      "The user explicitly toggled #fanfic for this message. Write a creative fanfiction scene or story with natural dialogue, clean scene breaks using '---' on its own line between beats when helpful, an optional 'Title: ...' top line, and optional 'Tags: #tag1 #tag2' on the last line."
+    );
+  } else {
+    parts.push(
+      "CRITICAL RULE: #fanfic is OFF. Do NOT automatically dump a full fanfiction story unless the user clearly asks for a story/scene. Reply naturally in conversation! If the user mentions a fandom or character (like 'hi' or 'SpongeBob'), chat casually and, if appropriate, ask 1-2 brief setup questions (like pairing/characters, tone/POV, or scene vibe) in case they want a fic later."
+    );
+  }
+
+  if (state.canon.trim()) {
+    parts.push("CANON & WORLD MEMORY:\n" + state.canon.trim());
+  }
+  if (state.style.trim()) {
+    parts.push("VOICE & FORMATTING PREFERENCES:\n" + state.style.trim());
+  }
+  return parts.join("\n\n");
+}
+
+async function requestGemini(systemPrompt, contents) {
+  const models = [PRIMARY_MODEL, FALLBACK_MODEL];
+  let lastErr = "Unable to reach Gemini right now.";
+
+  for (const modelName of models) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     for (let attempt = 0; attempt < 2; attempt++) {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstructionText }] },
-          contents
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "(Empty response)";
-        return { text: text.trim(), usedModel: modelName };
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          const outText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (outText && outText.trim()) {
+            return { text: outText.trim(), model: modelName };
+          }
+          lastErr = "Received an empty response from Gemini.";
+          break;
+        }
+        lastErr = data.error?.message || `HTTP ${res.status}`;
+        if ((res.status === 503 || res.status === 429) && attempt === 0) {
+          await new Promise((r) => setTimeout(r, 850));
+          continue;
+        }
+        break;
+      } catch (networkErr) {
+        lastErr = "Network error connecting to Gemini.";
+        break;
       }
-      lastErrorMessage = data.error?.message || ("HTTP " + res.status);
-      if (res.status === 503 || res.status === 429) {
-        const waitMs = 900 * (attempt + 1) + Math.floor(Math.random() * 350);
-        await new Promise(r => setTimeout(r, waitMs));
-        continue;
-      }
-      break;
     }
   }
-
-  // Optional OpenAI-compatible text fallback (Groq / OpenRouter)
-  if (state.fallbackProvider !== "none" && state.fallbackKey) {
-    const endpoint = state.fallbackProvider === "groq"
-      ? "https://api.groq.com/openai/v1/chat/completions"
-      : "https://openrouter.ai/api/v1/chat/completions";
-    const defaultModel = state.fallbackProvider === "groq"
-      ? "llama-3.3-70b-versatile"
-      : "openrouter/free";
-    const modelId = state.fallbackModel || defaultModel;
-
-    const textMessages = [
-      { role: "system", content: systemInstructionText },
-      ...contents.map(c => ({
-        role: c.role === "user" ? "user" : "assistant",
-        content: (c.parts || []).map(p => p.text || "[media attachment]").join("\n")
-      }))
-    ];
-
-    const fbRes = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + state.fallbackKey
-      },
-      body: JSON.stringify({ model: modelId, messages: textMessages })
-    });
-    const fbData = await fbRes.json().catch(() => ({}));
-    if (fbRes.ok && fbData.choices?.[0]?.message?.content) {
-      return {
-        text: String(fbData.choices[0].message.content).trim(),
-        usedModel: `${state.fallbackProvider}:${modelId}`
-      };
-    }
-  }
-
-  throw new Error(lastErrorMessage);
+  throw new Error(lastErr);
 }
 
 async function sendMessage() {
-  if (state.isSending) return;
+  if (state.isGenerating) return;
   const input = document.getElementById("chat-input");
   const text = input.value.trim();
-  const attachments = [...state.stagedFiles];
+  if (!text) return;
 
-  if (!text && !attachments.length) return;
   if (!state.apiKey) {
-    openApiModal();
-    document.getElementById("api-status").textContent = "Add your Gemini API key first to send messages.";
+    openModal("api-modal");
+    document.getElementById("api-status").textContent = "Add your Gemini API key first.";
     return;
   }
 
+  const requestedFanfic = Boolean(state.fanficTagActive);
   state.messages.push({
     role: "user",
     text,
-    attachments,
+    requestedFanfic,
     ts: Date.now()
   });
-  state.stagedFiles = [];
-  renderStagedFiles();
+
+  if (state.fanficTagActive) {
+    toggleFanficTag();
+  }
+
   input.value = "";
-  autoResizeTextarea(input);
+  autoResize(input);
+  state.isGenerating = true;
+  document.getElementById("send-btn").textContent = "...";
   persistMessages();
-  renderChat();
-
-  const stream = document.getElementById("chat-stream");
-  stream.scrollTop = stream.scrollHeight;
-
-  state.isSending = true;
-  const sendBtn = document.getElementById("send-btn");
-  sendBtn.textContent = "...";
+  renderStream("typing-indicator");
 
   try {
-    const contents = state.messages.slice(-14).map((m) => {
-      const parts = [];
-      let combinedText = m.text || "";
-      for (const att of (m.attachments || [])) {
-        if (att.kind === "text" && att.textContent) {
-          combinedText += `\n\n[Attached file: ${att.name}]\n${att.textContent}`;
-        } else if (att.base64 && att.mimeType) {
-          parts.push({
-            inlineData: { mimeType: att.mimeType, data: att.base64 }
-          });
-        }
-      }
-      if (combinedText.trim()) parts.push({ text: combinedText.trim() });
-      return {
-        role: m.role === "user" ? "user" : "model",
-        parts: parts.length ? parts : [{ text: "(attachment)" }]
-      };
-    });
+    const history = state.messages.slice(-14).map((m) => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.text }]
+    }));
 
-    const { text: replyText, usedModel } = await callGeminiWithRetry(
-      state.apiKey,
-      state.model,
-      buildSystemInstruction(),
-      contents
-    );
-
+    const reply = await requestGemini(buildSystemPrompt(requestedFanfic), history);
+    const newIndex = state.messages.length;
     state.messages.push({
       role: "assistant",
-      text: replyText,
-      model: usedModel,
-      notes: Math.floor(15 + Math.random() * 220),
+      text: reply.text,
+      isFic: requestedFanfic,
+      model: reply.model,
       ts: Date.now()
     });
+    state.isGenerating = false;
     persistMessages();
-    renderChat();
-    const updatedStream = document.getElementById("chat-stream");
-    updatedStream.scrollTop = updatedStream.scrollHeight;
+    renderStream("msg-item-" + newIndex);
   } catch (err) {
+    const errIndex = state.messages.length;
     state.messages.push({
       role: "assistant",
-      text: "Title: High Demand Notice\nCouldn't get a reply right now: " + (err.message || "Try again shortly.") + "\nTags: #503 #highdemand #retry",
-      model: state.model,
-      notes: 1,
+      text: "Request didn't go through: " + (err.message || "Try again in a moment."),
+      isFic: false,
+      model: PRIMARY_MODEL,
       ts: Date.now()
     });
+    state.isGenerating = false;
     persistMessages();
-    renderChat();
+    renderStream("msg-item-" + errIndex);
   } finally {
-    state.isSending = false;
-    sendBtn.textContent = "Send";
+    document.getElementById("send-btn").textContent = "Send";
   }
 }
 
 /* INIT */
-function initApp() {
-  applyThemeToDom();
-  document.getElementById("model-picker").value = state.model;
-  document.getElementById("mode-tumblr").classList.toggle("active", state.displayMode === "tumblr");
-  document.getElementById("mode-bubble").classList.toggle("active", state.displayMode === "bubble");
-  populateTrainingInputs();
-  updateApiButtonBadge();
-  renderChat();
+window.addEventListener("DOMContentLoaded", () => {
+  applyTheme();
+  refreshApiBtn();
+  refreshSummary();
+  renderStream();
   dismissSplash();
-}
-
-window.addEventListener("DOMContentLoaded", initApp);
+});
 </script>
 </body>
 </html>
