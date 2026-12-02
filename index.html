@@ -15,12 +15,12 @@
   --bg: #f6f5f2;
   --surface: #ffffff;
   --surface2: #efeee9;
-  --text: #25262c;
-  --muted: #767782;
+  --text: #22232a;
+  --muted: #6f717d;
   --line: #e4e1dc;
   --accent: #7f74d8;
   --accent-soft: #edeafb;
-  --shadow: 0 4px 16px rgba(24, 21, 46, 0.045);
+  --shadow: 0 3px 14px rgba(24, 21, 46, 0.04);
 }
 
 * {
@@ -42,44 +42,44 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
   font-size: 16px;
   line-height: 1.55;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Themes */
+/* Themes: Soft Light, Blush Pastel, Midnight */
 body.theme-light {
   --bg: #f6f5f2;
   --surface: #ffffff;
   --surface2: #efeee9;
-  --text: #25262c;
-  --muted: #767782;
+  --text: #22232a;
+  --muted: #6f717d;
   --line: #e4e1dc;
   --accent: #7f74d8;
   --accent-soft: #edeafb;
-  --shadow: 0 4px 16px rgba(24, 21, 46, 0.045);
+  --shadow: 0 3px 14px rgba(24, 21, 46, 0.04);
 }
 
 body.theme-pastel {
-  --bg: #f2eef9;
-  --surface: #fcfaff;
-  --surface2: #e9e2f5;
-  --text: #2f2840;
-  --muted: #7d7490;
-  --line: #ddd2ef;
-  --accent: #8c70d6;
-  --accent-soft: #ebe1fb;
-  --shadow: 0 4px 16px rgba(60, 40, 102, 0.055);
+  --bg: #f7eef3;
+  --surface: #fffafc;
+  --surface2: #f0e1e9;
+  --text: #34242d;
+  --muted: #846d79;
+  --line: #e7d4de;
+  --accent: #c9648d;
+  --accent-soft: #fae5ee;
+  --shadow: 0 3px 14px rgba(102, 40, 68, 0.05);
 }
 
 body.theme-dark {
-  --bg: #14151b;
-  --surface: #1e1f27;
-  --surface2: #282934;
-  --text: #f2f1f7;
-  --muted: #9b9aa8;
-  --line: #323340;
-  --accent: #a69aff;
-  --accent-soft: #2f2b42;
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  --bg: #121318;
+  --surface: #1b1c23;
+  --surface2: #252630;
+  --text: #f1f0f6;
+  --muted: #9897a6;
+  --line: #30313d;
+  --accent: #a599ff;
+  --accent-soft: #2c2840;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 }
 
 button, input, select, textarea {
@@ -90,12 +90,12 @@ button {
   cursor: pointer;
 }
 
-/* Prevent iOS auto-zoom on focus (must stay >= 16px) */
+/* Prevent iOS Safari auto-zoom on focus (minimum 16px) */
 input, textarea, select {
   font-size: 16px;
 }
 
-/* Smooth hidden scrollbars */
+/* Hidden scrollbars with smooth native momentum scrolling */
 .scroll-area {
   overflow-y: auto;
   overflow-x: hidden;
@@ -108,16 +108,16 @@ input, textarea, select {
   display: none;
 }
 
-/* Bubbly button press feedback */
+/* Tactile bubbly press animation */
 .bubbly {
-  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }
 
 .bubbly.is-bubbling {
   transform: scale(0.93);
 }
 
-/* Splash Screen */
+/* Launch Splash Screen */
 #splash-screen {
   position: fixed;
   inset: 0;
@@ -129,7 +129,7 @@ input, textarea, select {
   gap: 10px;
   background: var(--bg);
   color: var(--text);
-  transition: opacity 340ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 340ms ease;
+  transition: opacity 320ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms ease;
 }
 
 #splash-screen.is-hidden {
@@ -140,8 +140,8 @@ input, textarea, select {
 }
 
 .splash-badge {
-  width: 68px;
-  height: 68px;
+  width: 66px;
+  height: 66px;
   border-radius: 20px;
   background: var(--accent);
   color: #ffffff;
@@ -160,7 +160,7 @@ input, textarea, select {
 }
 
 .splash-title {
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 800;
   letter-spacing: -0.6px;
 }
@@ -171,7 +171,7 @@ input, textarea, select {
   font-weight: 600;
 }
 
-/* Top Toast */
+/* Top Toast Banner (auto-clears on scroll) */
 .save-toast {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 12px);
@@ -190,8 +190,8 @@ input, textarea, select {
   font-weight: 700;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -18px) scale(0.84);
-  transition: opacity 180ms ease, transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translate(-50%, -18px) scale(0.86);
+  transition: opacity 180ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .save-toast .bubble-dot {
@@ -209,15 +209,25 @@ input, textarea, select {
 .save-toast.is-leaving {
   opacity: 0;
   transform: translate(-50%, -14px) scale(0.9);
-  transition: opacity 160ms ease, transform 220ms ease;
+  transition: opacity 150ms ease, transform 200ms ease;
 }
 
-/* Full-Height App Shell (fills 100dvh cleanly with zero bottom gap) */
+/* Locked Full-Viewport App Shell (Zero bottom dead space, proper safe-area insets) */
+.app-shell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+}
+
 .app {
   width: 100%;
   max-width: 860px;
-  height: 100dvh;
-  margin: 0 auto;
+  height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -226,9 +236,9 @@ input, textarea, select {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Clean Top Header */
+/* Clean, Non-Overlapping Header */
 .topbar {
-  min-height: 56px;
+  min-height: 54px;
   padding: 8px 14px;
   display: flex;
   align-items: center;
@@ -238,7 +248,7 @@ input, textarea, select {
   background: var(--surface);
   flex-shrink: 0;
   position: relative;
-  z-index: 5;
+  z-index: 10;
 }
 
 .brand {
@@ -269,8 +279,6 @@ input, textarea, select {
   font-weight: 600;
   outline: none;
   max-width: 146px;
-  position: relative;
-  z-index: 6;
 }
 
 .pill-btn {
@@ -291,7 +299,7 @@ input, textarea, select {
   border-color: transparent;
 }
 
-/* Compact Utility Bar */
+/* Compact Status & Memory Sub-Bar */
 .subbar {
   display: flex;
   align-items: center;
@@ -338,7 +346,7 @@ main {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 10px 14px 12px;
+  padding: 10px 14px 10px;
   gap: 10px;
 }
 
@@ -348,7 +356,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 
 .empty-state {
@@ -362,13 +370,13 @@ main {
 
 .empty-state h2 {
   margin: 0 0 6px;
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: -0.3px;
 }
 
 .empty-state p {
-  margin: 0 auto 12px;
-  max-width: 460px;
+  margin: 0 auto 14px;
+  max-width: 470px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -385,20 +393,19 @@ main {
   background: var(--surface2);
   color: var(--text);
   border-radius: 999px;
-  padding: 7px 13px;
+  padding: 8px 13px;
   font-size: 13px;
   font-weight: 600;
 }
 
-/* Unified Feed Messages */
+/* Unified Chat & Fanfic Stream Cards */
 .msg-item {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  scroll-margin-top: 10px;
+  scroll-margin-top: 8px;
 }
 
-/* Smooth downward reveal ("fade-down" / slide-down) for newly rendered text */
 @keyframes fadeDownReveal {
   0% {
     opacity: 0;
@@ -440,14 +447,14 @@ main {
 
 .bubble-assistant {
   align-self: flex-start;
-  max-width: min(92%, 650px);
+  max-width: min(94%, 670px);
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 18px 18px 18px 5px;
-  padding: 12px 15px;
+  padding: 13px 15px;
   font-size: 15px;
-  line-height: 1.62;
+  line-height: 1.64;
   overflow-wrap: anywhere;
   box-shadow: var(--shadow);
 }
@@ -460,7 +467,7 @@ main {
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 14px 16px;
+  padding: 15px 16px;
   box-shadow: var(--shadow);
   overflow-wrap: anywhere;
 }
@@ -469,7 +476,7 @@ main {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .fic-prose {
@@ -531,7 +538,7 @@ main {
   font-weight: 650;
 }
 
-/* Typing Indicator */
+/* Animated Typing Indicator */
 .typing-bubble {
   align-self: flex-start;
   display: inline-flex;
@@ -574,7 +581,7 @@ main {
   40% { transform: translateY(-4px); opacity: 1; }
 }
 
-/* Streamlined Composer */
+/* Composer Dock */
 .composer-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -619,23 +626,14 @@ main {
   border-color: var(--accent);
 }
 
-.search-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--line);
-  background: var(--surface2);
-  color: var(--muted);
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.search-toggle-btn.is-on {
-  background: var(--accent-soft);
+.free-badge {
+  font-size: 11px;
+  font-weight: 700;
   color: var(--accent);
-  border-color: transparent;
+  background: var(--accent-soft);
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .composer-row {
@@ -675,7 +673,7 @@ main {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 16, 24, 0.52);
+  background: rgba(15, 16, 24, 0.5);
   display: none;
   align-items: center;
   justify-content: center;
@@ -810,71 +808,71 @@ main {
 <div id="splash-screen" aria-hidden="true">
   <div class="splash-badge">FS</div>
   <div class="splash-title">ficstudio.</div>
-  <div class="splash-sub">character analysis &amp; story stream</div>
+  <div class="splash-sub">free-tier character analysis &amp; story stream</div>
 </div>
 
-<!-- Top Toast -->
+<!-- Top Toast Banner -->
 <div id="save-toast" class="save-toast" role="status" aria-live="polite">
   <span class="bubble-dot"></span>
   <span id="save-toast-text">Saved</span>
 </div>
 
-<div class="app">
-  <header class="topbar">
-    <div class="brand">ficstudio<span>.</span></div>
-    <div class="top-actions">
-      <select id="theme-picker" class="theme-select" aria-label="Theme" onchange="setThemePref(this.value)">
-        <option value="system">Match Device</option>
-        <option value="light">Light</option>
-        <option value="pastel">Pastel</option>
-        <option value="dark">Dark</option>
-      </select>
-      <button class="pill-btn bubbly" type="button" onclick="openModal('pwa-modal')">PWA</button>
-      <button id="api-btn" class="pill-btn bubbly" type="button" onclick="openModal('api-modal')">API Key</button>
+<div class="app-shell">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">ficstudio<span>.</span></div>
+      <div class="top-actions">
+        <select id="theme-picker" class="theme-select" aria-label="Theme" onchange="setThemePref(this.value)">
+          <option value="system">Match Device</option>
+          <option value="light">Soft Light</option>
+          <option value="pastel">Blush Pastel</option>
+          <option value="dark">Midnight</option>
+        </select>
+        <button class="pill-btn bubbly" type="button" onclick="openModal('pwa-modal')">PWA</button>
+        <button id="api-btn" class="pill-btn bubbly" type="button" onclick="openModal('api-modal')">API Key</button>
+      </div>
+    </header>
+
+    <div class="subbar">
+      <div id="status-line" class="subbar-info">gemini-3.8-flash · free tier</div>
+      <div class="subbar-btns">
+        <button class="ghost-pill bubbly" type="button" onclick="openModal('memory-modal')">Memory</button>
+        <button class="ghost-pill bubbly" type="button" onclick="clearStream()">Clear</button>
+      </div>
     </div>
-  </header>
 
-  <div class="subbar">
-    <div id="status-line" class="subbar-info">gemini-4-hydrogen · ready</div>
-    <div class="subbar-btns">
-      <button class="ghost-pill bubbly" type="button" onclick="openModal('memory-modal')">Memory</button>
-      <button class="ghost-pill bubbly" type="button" onclick="clearStream()">Clear</button>
-    </div>
-  </div>
+    <main>
+      <div id="feed-stream" class="feed-stream scroll-area"></div>
 
-  <main>
-    <div id="feed-stream" class="feed-stream scroll-area"></div>
-
-    <div class="composer-wrap">
-      <div class="composer-controls">
-        <div class="tag-group">
-          <button id="fanfic-toggle-btn" class="mode-chip-btn bubbly" type="button" aria-pressed="false" onclick="toggleFanficTag()">
-            <span>#fanfic</span>
-            <span id="fanfic-state-label">OFF</span>
-          </button>
-          <button id="analyze-toggle-btn" class="mode-chip-btn bubbly" type="button" aria-pressed="false" onclick="toggleAnalyzeTag()">
-            <span>Deep Analyze</span>
-          </button>
+      <div class="composer-wrap">
+        <div class="composer-controls">
+          <div class="tag-group">
+            <button id="fanfic-toggle-btn" class="mode-chip-btn bubbly" type="button" aria-pressed="false" onclick="toggleFanficTag()">
+              <span>#fanfic</span>
+              <span id="fanfic-state-label">OFF</span>
+            </button>
+            <button id="analyze-toggle-btn" class="mode-chip-btn bubbly" type="button" aria-pressed="false" onclick="toggleAnalyzeTag()">
+              <span>Deep Analyze</span>
+            </button>
+          </div>
+          <span class="free-badge">100% Free Tier</span>
         </div>
-        <button id="search-toggle-btn" class="search-toggle-btn bubbly" type="button" aria-pressed="true" onclick="toggleSearchGrounding()">
-          <span id="search-state-label">Web Lookup: ON</span>
-        </button>
+        <div class="composer-row">
+          <textarea id="chat-input" rows="1" placeholder="Chat naturally, or toggle Deep Analyze / #fanfic..." onkeydown="handleInputKey(event)" oninput="autoResize(this)"></textarea>
+          <button id="send-btn" class="send-btn bubbly" type="button" onclick="sendMessage()">Send</button>
+        </div>
       </div>
-      <div class="composer-row">
-        <textarea id="chat-input" rows="1" placeholder="Chat, enter a character for Deep Analyze, or toggle #fanfic..." onkeydown="handleInputKey(event)" oninput="autoResize(this)"></textarea>
-        <button id="send-btn" class="send-btn bubbly" type="button" onclick="sendMessage()">Send</button>
-      </div>
-    </div>
-  </main>
+    </main>
+  </div>
 </div>
 
-<!-- TRAIN & MEMORY MODAL -->
+<!-- MEMORY & CHARACTER DOSSIERS MODAL -->
 <div id="memory-modal" class="drawer-backdrop" onclick="if(event.target===this)closeModal('memory-modal')">
   <div class="drawer-card">
     <h3>Character Dossiers &amp; Memory</h3>
-    <p>Deep character breakdowns and canon rules saved here are automatically applied so characters stay in-character.</p>
+    <p>Saved character breakdowns and OOC red lines are injected into every <code>#fanfic</code> prompt so characters stay strictly in-character.</p>
     <div class="drawer-body scroll-area">
-      <label for="canon-input">Saved Character Profiles, Canon &amp; OOC Rules</label>
+      <label for="canon-input">Saved Character Profiles, Canon Era &amp; OOC Rules</label>
       <textarea id="canon-input" placeholder="Character voices, emotional tells, defense mechanisms, canon era, strict OOC boundaries..."></textarea>
 
       <label for="style-input">Writing Tone &amp; Pacing Notes</label>
@@ -882,6 +880,7 @@ main {
       <div id="memory-status" class="status-note"></div>
     </div>
     <div class="drawer-actions">
+      <button class="secondary-pill bubbly" type="button" onclick="clearMemoryFields()">Clear Memory</button>
       <button class="secondary-pill bubbly" type="button" onclick="closeModal('memory-modal')">Close</button>
       <button class="primary-pill bubbly" type="button" onclick="saveMemory()">Save Memory</button>
     </div>
@@ -895,9 +894,9 @@ main {
     <p>Safari does not auto-prompt on iOS. Host <code>index.html</code>, <code>manifest.json</code>, and <code>sw.js</code> on GitHub Pages and add to your Home Screen from Safari's Share menu.</p>
     <div class="drawer-body scroll-area">
       <ol class="steps-list">
-        <li>Open your GitHub Pages link in <strong>Safari</strong> on iPhone.</li>
-        <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
-        <li>Place <code>manifest.json</code> and <code>sw.js</code> alongside <code>index.html</code> in your repo.</li>
+        <li>Open your GitHub Pages URL in <strong>Safari</strong> on iPhone.</li>
+        <li>Tap the <strong>Share</strong> button → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+        <li>Keep <code>manifest.json</code> and <code>sw.js</code> in the same folder as <code>index.html</code>.</li>
       </ol>
 
       <label><code>manifest.json</code></label>
@@ -916,7 +915,7 @@ main {
       <button class="secondary-pill bubbly" type="button" onclick="copyTextFromId('code-manifest', 'manifest.json copied')">Copy manifest.json</button>
 
       <label style="margin-top:10px"><code>sw.js</code></label>
-      <div class="code-box" id="code-sw">const CACHE = "ficstudio-v1";
+      <div class="code-box" id="code-sw">const CACHE = "ficstudio-free-v1";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.json"])));
 });
@@ -935,8 +934,8 @@ self.addEventListener("fetch", (e) => {
 <!-- API KEY MODAL -->
 <div id="api-modal" class="drawer-backdrop" onclick="if(event.target===this)closeModal('api-modal')">
   <div class="drawer-card">
-    <h3>Gemini API Key</h3>
-    <p>Stored locally on your device. Uses <code>gemini-4-hydrogen</code> first and automatically retries or falls back to <code>gemini-3.5-flash-lite</code> on <code>503</code> or rate-limit errors.</p>
+    <h3>Free Gemini API Key</h3>
+    <p>Stored locally in your browser. Uses only free-tier models (<code>gemini-3.8-flash</code> → <code>gemini-3.6-flash</code> → <code>gemini-3.5-flash-lite</code> → <code>gemini-3.1-flash-lite</code> → <code>gemma-4-31b-it</code>) with zero billing endpoints.</p>
     <div class="drawer-body scroll-area">
       <label for="api-key-input">Gemini API Key</label>
       <input id="api-key-input" type="password" placeholder="Paste Gemini API key (AIza...)" autocomplete="off">
@@ -950,16 +949,22 @@ self.addEventListener("fetch", (e) => {
 </div>
 
 <script>
-const PRIMARY_MODEL = "gemini-4-hydrogen";
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+// Strictly verified free-tier models (zero paid-only models, zero search grounding)
+const FREE_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemma-4-31b-it"
+];
+const PRIMARY_MODEL = FREE_MODELS[0];
 
 const KEYS = {
-  apiKey: "ficstudio_key_v3",
-  theme: "ficstudio_theme_v3",
-  canon: "ficstudio_canon_v3",
-  style: "ficstudio_style_v3",
-  searchEnabled: "ficstudio_search_v3",
-  messages: "ficstudio_messages_v3"
+  apiKey: "ficstudio_free_key_v1",
+  theme: "ficstudio_free_theme_v1",
+  canon: "ficstudio_free_canon_v1",
+  style: "ficstudio_free_style_v1",
+  messages: "ficstudio_free_messages_v1"
 };
 
 const state = {
@@ -967,7 +972,6 @@ const state = {
   theme: localStorage.getItem(KEYS.theme) || "system",
   canon: localStorage.getItem(KEYS.canon) || "",
   style: localStorage.getItem(KEYS.style) || "",
-  searchEnabled: localStorage.getItem(KEYS.searchEnabled) !== "false",
   messages: [],
   fanficTagActive: false,
   analyzeTagActive: false,
@@ -986,7 +990,7 @@ try {
 function dismissSplash() {
   const el = document.getElementById("splash-screen");
   if (!el) return;
-  setTimeout(() => el.classList.add("is-hidden"), 400);
+  setTimeout(() => el.classList.add("is-hidden"), 380);
 }
 
 let toastTimer = null;
@@ -1004,7 +1008,7 @@ function dismissToast(instant = false) {
   }
   toast.classList.remove("is-showing");
   toast.classList.add("is-leaving");
-  toastLeaveTimer = setTimeout(() => toast.classList.remove("is-leaving"), 230);
+  toastLeaveTimer = setTimeout(() => toast.classList.remove("is-leaving"), 210);
 }
 
 function showToast(msg = "Saved") {
@@ -1017,7 +1021,7 @@ function showToast(msg = "Saved") {
   toast.classList.remove("is-showing", "is-leaving");
   void toast.offsetWidth;
   toast.classList.add("is-showing");
-  toastTimer = setTimeout(() => dismissToast(false), 1650);
+  toastTimer = setTimeout(() => dismissToast(false), 1600);
 }
 
 document.addEventListener("click", (e) => {
@@ -1026,13 +1030,13 @@ document.addEventListener("click", (e) => {
   target.classList.remove("is-bubbling");
   void target.offsetWidth;
   target.classList.add("is-bubbling");
-  setTimeout(() => target.classList.remove("is-bubbling"), 160);
+  setTimeout(() => target.classList.remove("is-bubbling"), 150);
 });
 
 window.addEventListener("scroll", () => dismissToast(true), { passive: true });
 document.addEventListener("scroll", () => dismissToast(true), { passive: true, capture: true });
 
-/* THEME (LIGHT / PASTEL / DARK / MATCH DEVICE) */
+/* THEME (MATCH DEVICE, SOFT LIGHT, BLUSH PASTEL, MIDNIGHT) */
 const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
 function applyTheme() {
@@ -1070,7 +1074,7 @@ function openModal(id) {
   }
   if (id === "api-modal") {
     document.getElementById("api-key-input").value = state.apiKey;
-    document.getElementById("api-status").textContent = state.apiKey ? "Key saved locally." : "No API key set yet.";
+    document.getElementById("api-status").textContent = state.apiKey ? "Free API key saved locally." : "No API key set yet.";
   }
   document.getElementById(id).classList.add("show");
 }
@@ -1094,9 +1098,9 @@ function copyTextFromId(id, label) {
 }
 
 /* MEMORY & API KEY */
-function refreshStatusLine() {
-  const memCount = state.canon.trim() ? "saved" : "empty";
-  document.getElementById("status-line").textContent = `${PRIMARY_MODEL} · memory: ${memCount}`;
+function refreshStatusLine(activeModel = PRIMARY_MODEL) {
+  const memState = state.canon.trim() ? "memory on" : "no dossier";
+  document.getElementById("status-line").textContent = `${activeModel} · ${memState}`;
 }
 
 function saveMemory() {
@@ -1107,6 +1111,18 @@ function saveMemory() {
   refreshStatusLine();
   document.getElementById("memory-status").textContent = "Saved to local memory.";
   showToast("Memory saved");
+}
+
+function clearMemoryFields() {
+  document.getElementById("canon-input").value = "";
+  document.getElementById("style-input").value = "";
+  state.canon = "";
+  state.style = "";
+  localStorage.removeItem(KEYS.canon);
+  localStorage.removeItem(KEYS.style);
+  refreshStatusLine();
+  document.getElementById("memory-status").textContent = "Cleared saved memory.";
+  showToast("Memory cleared");
 }
 
 function refreshApiBtn() {
@@ -1125,13 +1141,11 @@ function saveApiKey() {
   if (state.apiKey) setTimeout(() => closeModal("api-modal"), 200);
 }
 
-/* MODE & SEARCH GROUNDING TOGGLES */
+/* MODE TOGGLES */
 function syncModeButtons() {
   const ffBtn = document.getElementById("fanfic-toggle-btn");
   const ffLabel = document.getElementById("fanfic-state-label");
   const anBtn = document.getElementById("analyze-toggle-btn");
-  const wsBtn = document.getElementById("search-toggle-btn");
-  const wsLabel = document.getElementById("search-state-label");
   const input = document.getElementById("chat-input");
 
   ffBtn.classList.toggle("is-on", state.fanficTagActive);
@@ -1141,12 +1155,8 @@ function syncModeButtons() {
   anBtn.classList.toggle("is-on", state.analyzeTagActive);
   anBtn.setAttribute("aria-pressed", String(state.analyzeTagActive));
 
-  wsBtn.classList.toggle("is-on", state.searchEnabled);
-  wsBtn.setAttribute("aria-pressed", String(state.searchEnabled));
-  wsLabel.textContent = state.searchEnabled ? "Web Lookup: ON" : "Web Lookup: OFF";
-
   if (state.analyzeTagActive) {
-    input.placeholder = "Name a character, movie/show, or era for deep character analysis...";
+    input.placeholder = "Enter character + fandom/era (e.g. Natasha Romanoff - Winter Soldier)...";
   } else if (state.fanficTagActive) {
     input.placeholder = "Describe pairing, setting, or scene for #fanfic...";
   } else {
@@ -1166,22 +1176,18 @@ function toggleAnalyzeTag() {
   syncModeButtons();
 }
 
-function toggleSearchGrounding() {
-  state.searchEnabled = !state.searchEnabled;
-  localStorage.setItem(KEYS.searchEnabled, String(state.searchEnabled));
-  syncModeButtons();
-  showToast(state.searchEnabled ? "Web lookup ON" : "Web lookup OFF");
-}
-
-/* SAFE MARKDOWN & PARAGRAPH FORMATTING (NO RAW ** ASTERISKS) */
+/* RICH TEXT FORMATTER (BOLD, ITALICS, SCENE BREAKS, TAGS — ZERO RAW ASTERISKS) */
 function esc(str) {
   return String(str || "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
 }
 
-function formatInlineBold(escapedText) {
-  return String(escapedText || "").replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+function formatInlineRich(escapedText) {
+  let out = String(escapedText || "");
+  out = out.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+  return out;
 }
 
 function formatParagraphsHtml(rawText) {
@@ -1189,7 +1195,7 @@ function formatParagraphsHtml(rawText) {
   if (!clean) return "";
   return clean
     .split(/\n{2,}/)
-    .map((para) => `<p>${formatInlineBold(esc(para.trim())).replace(/\n/g, "<br>")}</p>`)
+    .map((para) => `<p>${formatInlineRich(esc(para.trim())).replace(/\n/g, "<br>")}</p>`)
     .join("");
 }
 
@@ -1230,17 +1236,17 @@ function formatSceneBreaksHtml(text) {
   return chunks.map((chunk) => formatParagraphsHtml(chunk)).join(`<hr class="scene-divider">`);
 }
 
-/* STREAM RENDERING & GENTLE TOP-OF-REPLY SCROLL */
+/* UNIFIED STREAM RENDERING & TOP-OF-REPLY SCROLL */
 function renderStream(scrollTargetId = null) {
   const stream = document.getElementById("feed-stream");
   if (!state.messages.length && !state.isGenerating) {
     stream.innerHTML = `
       <div class="empty-state">
         <h2>ficstudio.</h2>
-        <p>Chat normally, run a <strong>Deep Analyze</strong> so characters stay strictly in-character, or toggle <strong>#fanfic</strong> when you want a story.</p>
+        <p>Chat naturally, run a free <strong>Deep Analyze</strong> so characters stay strictly in-character, or toggle <strong>#fanfic</strong> when you want a story.</p>
         <div class="starter-chips">
           <button class="chip bubbly" type="button" onclick="quickFill('hi', 'chat')">Say "hi"</button>
-          <button class="chip bubbly" type="button" onclick="quickFill('Natasha Romanoff', 'analyze')">Deep Analyze Natasha Romanoff</button>
+          <button class="chip bubbly" type="button" onclick="quickFill('Natasha Romanoff - Winter Soldier / Civil War', 'analyze')">Deep Analyze Natasha Romanoff</button>
           <button class="chip bubbly" type="button" onclick="quickFill('Quiet midnight kitchen scene after a rough mission', 'fanfic')">#fanfic scene</button>
         </div>
       </div>
@@ -1264,7 +1270,7 @@ function renderStream(scrollTargetId = null) {
 
     if (m.isFic) {
       const parsed = parseFicOutput(m.text);
-      const headingHtml = parsed.title ? `<div class="fic-heading">${formatInlineBold(esc(parsed.title))}</div>` : "";
+      const headingHtml = parsed.title ? `<div class="fic-heading">${formatInlineRich(esc(parsed.title))}</div>` : "";
       const tagsHtml = parsed.tags.length
         ? `<div class="fic-tags-row">${parsed.tags.map((t) => `<span class="fic-tag">#${esc(t)}</span>`).join("")}</div>`
         : "";
@@ -1286,7 +1292,7 @@ function renderStream(scrollTargetId = null) {
 
     return `
       <div id="${domId}" class="msg-item${animClass}">
-        <div class="bubble-assistant">${formatParagraphsHtml(m.text)}</div>
+        <div class="bubble-assistant">${formatSceneBreaksHtml(m.text)}</div>
         <div class="msg-meta-row">
           <span>${esc(m.model || PRIMARY_MODEL)}</span>
           <button class="mini-btn bubbly" type="button" onclick="copyMessage(${index})">Copy</button>
@@ -1329,10 +1335,16 @@ function quickFill(text, mode) {
   input.focus();
 }
 
+function stripMarkdownForPlain(text) {
+  return String(text || "")
+    .replace(/\*\*([^*]+?)\*\*/g, "$1")
+    .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1$2");
+}
+
 function copyMessage(index) {
   const msg = state.messages[index];
   if (!msg || !msg.text) return;
-  const plain = msg.text.replace(/\*\*([^*]+?)\*\*/g, "$1");
+  const plain = stripMarkdownForPlain(msg.text);
   const ta = document.createElement("textarea");
   ta.value = plain;
   ta.style.position = "fixed";
@@ -1347,17 +1359,17 @@ function copyMessage(index) {
 function saveReplyToMemory(index) {
   const msg = state.messages[index];
   if (!msg || !msg.text) return;
-  const plain = msg.text.replace(/\*\*([^*]+?)\*\*/g, "$1").trim();
+  const plain = stripMarkdownForPlain(msg.text).trim();
   const divider = state.canon.trim() ? "\n\n---\n\n" : "";
   state.canon = (state.canon.trim() + divider + plain).trim();
   localStorage.setItem(KEYS.canon, state.canon);
   refreshStatusLine();
-  showToast("Added to Memory");
+  showToast("Saved to Memory");
 }
 
 function persistMessages() {
   try {
-    localStorage.setItem(KEYS.messages, JSON.stringify(state.messages.slice(-60)));
+    localStorage.setItem(KEYS.messages, JSON.stringify(state.messages.slice(-50)));
   } catch (e) {}
 }
 
@@ -1381,23 +1393,23 @@ function handleInputKey(e) {
   }
 }
 
-/* SYSTEM PROMPT & GEMINI API */
+/* SYSTEM PROMPT & 100% FREE-TIER GEMINI FALLBACK CHAIN */
 function buildSystemPrompt({ isFanfic, isAnalyze }) {
   const parts = [
-    "You are FicStudio, a sharp, grounded creative writing and character-analysis partner. Write naturally without generic assistant fluff."
+    "You are FicStudio, a sharp, grounded creative writing and character-analysis partner. Write naturally without robotic assistant clichés or repetitive 'ping-pong' phrasing."
   ];
 
   if (isAnalyze) {
     parts.push(
-      "DEEP CHARACTER ANALYSIS MODE: Do not just give a shallow plot summary. Perform a thorough character breakdown covering: (1) Canon Era & Baseline Psychology, (2) Voice, Speech Cadence & Subtext (what they say vs. what they mean), (3) Emotional Tells & Defense Mechanisms under stress, intimacy, or conflict, (4) Core Motivations & Relationship Dynamics, and (5) Strict Out-Of-Character (OOC) Red Lines to avoid in fanfiction. Use web lookup when helpful to verify specific canon details so the user does not have to teach you basic lore."
+      "DEEP CHARACTER ANALYSIS MODE: Build a thorough, structured psychological and voice dossier for the requested character and canon era so they are never written out-of-character. Organize clearly into:\n1. **Core Voice, Cadence & Speech Habits** (sentence rhythm, dry humor, deflection, subtext vs. what they actually say)\n2. **Emotional Tells & Defense Mechanisms** (how they react under stress, vulnerability, intimacy, or conflict)\n3. **Canon Era Anchor & Key Relationships** (specific timeline mindset, loyalties, and interpersonal dynamics)\n4. **Out-of-Character (OOC) Red Lines ('Never Do This')** (exact clichés, melodrama, or assistant-like behaviors to avoid)."
     );
   } else if (isFanfic) {
     parts.push(
-      "#FANFIC MODE ACTIVE: Write a character-faithful fanfiction scene or story with natural dialogue, authentic character voice, clean scene breaks using '---' on its own line between beats when helpful, an optional 'Title: ...' top line, and optional 'Tags: #tag1 #tag2' on the last line. Keep characters strictly true to canon and any saved character dossiers."
+      "#FANFIC MODE ACTIVE: Write a grounded, character-faithful fanfiction scene with natural dialogue, authentic subtext, clean scene breaks using '---' on its own line between beats when helpful, an optional 'Title: ...' on the first line, and optional 'Tags: #tag1 #tag2' on the last line. Keep characters strictly true to canon and any saved character dossiers."
     );
   } else {
     parts.push(
-      "CHAT MODE (#fanfic is OFF): Reply naturally and conversationally. Do NOT dump an unsolicited full fanfiction story unless the user explicitly asks for a story/scene. If they mention a character or fandom, chat naturally and ask brief, focused questions only if helpful."
+      "CHAT MODE (#fanfic is OFF): Reply naturally and conversationally. Do NOT launch into an unrequested full fanfiction story unless the user explicitly asks for a scene. If they mention a character or fandom, chat naturally and ask brief, focused prep questions only if helpful."
     );
   }
 
@@ -1405,54 +1417,85 @@ function buildSystemPrompt({ isFanfic, isAnalyze }) {
     parts.push("SAVED CHARACTER DOSSIERS & CANON MEMORY:\n" + state.canon.trim());
   }
   if (state.style.trim()) {
-    parts.push("WRITING TONE & PACING PREFERENCES:\n" + state.style.trim());
+    parts.push("WRITING TONE & PACING NOTES:\n" + state.style.trim());
   }
   return parts.join("\n\n");
 }
 
-async function requestGemini(systemPrompt, contents, useSearch) {
-  const models = [PRIMARY_MODEL, FALLBACK_MODEL];
-  let lastErr = "Unable to reach Gemini right now.";
+async function requestFreeGemini(systemPrompt, contents) {
+  let quotaHits = 0;
+  let lastErr = "Could not connect to Gemini right now.";
 
-  for (const modelName of models) {
+  for (const modelName of FREE_MODELS) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
-    const payload = {
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents
-    };
-    if (useSearch) {
-      payload.tools = [{ google_search: {} }];
-    }
+    const isGemma = modelName.startsWith("gemma-");
 
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok) {
-          const partsList = data.candidates?.[0]?.content?.parts || [];
-          const outText = partsList.map((p) => p.text || "").join("").trim();
-          if (outText) {
-            return { text: outText, model: modelName };
-          }
-          lastErr = "Received an empty response.";
-          break;
+    // Gemma instruction models work reliably with system rules prepended into the first user turn
+    const payloadContents = isGemma
+      ? [
+          { role: "user", parts: [{ text: systemPrompt + "\n\n---\n\nUser request:\n" + (contents[0]?.parts?.[0]?.text || "") }] },
+          ...contents.slice(1)
+        ]
+      : contents;
+
+    const payload = isGemma
+      ? { contents: payloadContents }
+      : {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: payloadContents
+        };
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        const partsList = data.candidates?.[0]?.content?.parts || [];
+        const outText = partsList.map((p) => p.text || "").join("").trim();
+        if (outText) {
+          return { text: outText, model: modelName };
         }
-        lastErr = data.error?.message || `HTTP ${res.status}`;
-        if ((res.status === 503 || res.status === 429) && attempt === 0) {
-          await new Promise((r) => setTimeout(r, 850));
-          continue;
-        }
-        break;
-      } catch (err) {
-        lastErr = "Network error connecting to Gemini.";
-        break;
+        lastErr = "Received an empty response from " + modelName + ".";
+        continue;
       }
+
+      const apiMsg = data.error?.message || `HTTP ${res.status}`;
+      lastErr = apiMsg;
+
+      // On 429 RESOURCE_EXHAUSTED / quota exceeded: do NOT retry the same model—immediately try the next free model
+      if (res.status === 429 || /quota|resource_exhausted|rate limit/i.test(apiMsg)) {
+        quotaHits++;
+        continue;
+      }
+
+      // On temporary 503 overload, move immediately to the next free fallback model
+      if (res.status === 503 || res.status === 404) {
+        continue;
+      }
+
+      // Invalid API key or hard auth error: stop immediately without wasting calls
+      if (res.status === 400 || res.status === 401 || res.status === 403) {
+        throw new Error(apiMsg);
+      }
+    } catch (err) {
+      if (err && err.message && /API key|permission|invalid/i.test(err.message)) {
+        throw err;
+      }
+      lastErr = err && err.message ? err.message : "Network error connecting to Gemini.";
     }
   }
+
+  if (quotaHits > 0) {
+    throw new Error(
+      "Free-tier rate or daily quota reached across the free models. Wait ~60 seconds if you hit the per-minute limit (or until midnight Pacific Time if your free project hit its daily cap) before sending again."
+    );
+  }
+
   throw new Error(lastErr);
 }
 
@@ -1464,7 +1507,7 @@ async function sendMessage() {
 
   if (!state.apiKey) {
     openModal("api-modal");
-    document.getElementById("api-status").textContent = "Add your Gemini API key first.";
+    document.getElementById("api-status").textContent = "Add your free Gemini API key first.";
     return;
   }
 
@@ -1492,15 +1535,15 @@ async function sendMessage() {
   renderStream("typing-indicator");
 
   try {
-    const history = state.messages.slice(-14).map((m) => ({
+    // Token-saving history trimmer: keep only the last 8 messages to protect free-tier TPM limits
+    const trimmedHistory = state.messages.slice(-8).map((m) => ({
       role: m.role === "user" ? "user" : "model",
       parts: [{ text: m.text }]
     }));
 
-    const reply = await requestGemini(
+    const reply = await requestFreeGemini(
       buildSystemPrompt({ isFanfic: requestedFanfic, isAnalyze: requestedAnalyze }),
-      history,
-      state.searchEnabled
+      trimmedHistory
     );
 
     const newIndex = state.messages.length;
@@ -1513,13 +1556,14 @@ async function sendMessage() {
     });
     state.latestAnimatedIndex = newIndex;
     state.isGenerating = false;
+    refreshStatusLine(reply.model);
     persistMessages();
     renderStream("msg-item-" + newIndex);
   } catch (err) {
     const errIndex = state.messages.length;
     state.messages.push({
       role: "assistant",
-      text: "Request didn't go through: " + (err.message || "Try again in a moment."),
+      text: err.message || "Request could not complete right now.",
       isFic: false,
       model: PRIMARY_MODEL,
       ts: Date.now()
