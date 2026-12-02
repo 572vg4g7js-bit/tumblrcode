@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FicStudio</title>
+<style>
+:root {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --surface2: #f0efec;
+  --text: #282a31;
+  --muted: #85858e;
+  --line: #e8e6e2;
+  --accent: #8278d9;
+  --accent-soft: #eeecfb;
+  --shadow: 0 5px 24px rgba(30, 25, 55, .055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background .2s ease, color .2s ease;
+}
+
+body.theme-dark {
+  --bg: #17181e;
+  --surface: #22232b;
+  --surface2: #2b2c35;
+  --text: #f2f1f6;
+  --muted: #a09fac;
+  --line: #363741;
+  --accent: #a69aff;
+  --accent-soft: #343044;
+  --shadow: 0 5px 24px rgba(0, 0, 0, .2);
+}
+
+body.theme-light {
+  --bg: #f8f8f7;
+  --surface: #ffffff;
+  --surface2: #f0f0ee;
+  --text: #27282d;
+  --muted: #85858e;
+  --line: #e8e8e5;
+  --accent: #6e72c9;
+  --accent-soft: #ededfa;
+}
+
+body.theme-lavender {
+  --bg: #f0edf8;
+  --surface: #fbf9ff;
+  --surface2: #e9e3f4;
+  --text: #302b40;
+  --muted: #898197;
+  --line: #ded6ec;
+  --accent: #8971d4;
+  --accent-soft: #e9e0fb;
+  --shadow: 0 5px 24px rgba(67, 45, 112, .08);
+}
+
+body.theme-blush {
+  --bg: #f8eeee;
+  --surface: #fffafa;
+  --surface2: #f3e5e5;
+  --text: #3b3035;
+  --muted: #9b858d;
+  --line: #ead9dc;
+  --accent: #ce8198;
+  --accent-soft: #f6e1e9;
+}
+
+body.theme-mint {
+  --bg: #edf4ef;
+  --surface: #fbfffc;
+  --surface2: #e2eee6;
+  --text: #293b32;
+  --muted: #809187;
+  --line: #d6e5da;
+  --accent: #579d7a;
+  --accent-soft: #dcefe3;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bubbly spring tap on buttons */
+.bubbly {
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color .18s ease, opacity .18s ease;
+}
+
+.bubbly.is-bubbling {
+  transform: scale(0.9);
+}
+
+/* Top bubble-in / bubble-out notification pill */
+.save-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(20, 18, 38, .16);
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -22px) scale(0.75);
+  transition:
+    opacity 190ms ease,
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.save-toast .bubble-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.save-toast.is-showing {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.save-toast.is-leaving {
+  opacity: 0;
+  transform: translate(-50%, -18px) scale(0.82);
+  transition:
+    opacity 190ms ease,
+    transform 260ms cubic-bezier(0.36, 0, 0.66, -0.56);
+}
+
+.app {
+  max-width: 900px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 62px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pill-btn.active-key {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.theme-select {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav-tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.model-select {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 195px;
+  outline: none;
+}
+
+main {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  display: none;
+  flex: 1;
+}
+
+.view.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chat view */
+.chat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.mode-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mode-toggle button.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.ghost-pill {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.chat-stream {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  padding: 26px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.empty-state h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+
+.empty-state p {
+  margin: 0 auto 14px;
+  max-width: 460px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.starter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  max-width: min(88%, 600px);
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 20px 20px 6px 20px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg-bubble-ai {
+  align-self: flex-start;
+  max-width: min(92%, 680px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 20px 6px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Tumblr-style Fanfiction Post Card */
+.tumblr-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.tumblr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface2);
+}
+
+.tumblr-blog {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.tumblr-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.tumblr-handle {
+  font-size: 13px;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tumblr-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tumblr-title {
+  padding: 15px 18px 0;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.tumblr-body {
+  padding: 10px 18px 14px;
+  font-size: 15px;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tumblr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 18px 14px;
+}
+
+.tumblr-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tumblr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tumblr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.attachments-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.att-media-img {
+  max-width: 220px;
+  max-height: 180px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: block;
+  object-fit: cover;
+}
+
+.att-media-vid {
+  max-width: 250px;
+  max-height: 190px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: block;
+  background: #000;
+}
+
+.att-file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Composer */
+.composer-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  z-index: 15;
+}
+
+.staged-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.staged-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.staged-item button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+  padding: 0 2px;
+}
+
+.composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#chat-input {
+  flex: 1;
+  min-height: 46px;
+  max-height: 150px;
+  resize: none;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px 13px;
+  background: var(--surface2);
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.send-circle {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Training & Memory cards */
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.panel-card h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.panel-desc {
+  margin: 0 0 11px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.train-textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 13px;
+  background: var(--surface2);
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.train-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.primary-pill {
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.secondary-pill {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* Modal for API Key & Export/Import */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 18, 26, .55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 60;
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal {
+  width: min(100%, 420px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+
+.modal p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.modal input[type="password"],
+.modal input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.status-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 18px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 14px;
+  }
+  .topbar {
+    padding: 0 12px;
+  }
+  .nav {
+    padding: 8px 12px;
+  }
+  .model-select {
+    max-width: 155px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+<body class="theme-light">
+
+<div id="save-toast" class="save-toast" role="status" aria-live="polite">
+  <span class="bubble-dot"></span>
+  <span id="save-toast-text">Saved</span>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">ficstudio<span>.</span></div>
+    <div class="top-actions">
+      <select id="theme-picker" class="theme-select" aria-label="App theme" onchange="setAppTheme(this.value)">
+        <option value="light">Light</option>
+        <option value="lavender">Lavender</option>
+        <option value="blush">Blush</option>
+        <option value="mint">Mint</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button id="api-modal-btn" class="pill-btn bubbly" type="button" onclick="openApiModal()">API Key</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-tabs">
+      <button id="tab-chat" class="bubbly active" type="button" onclick="switchTab('chat')">Chat</button>
+      <button id="tab-train" class="bubbly" type="button" onclick="switchTab('train')">Train &amp; Memory</button>
+    </div>
+    <select id="model-picker" class="model-select" aria-label="Gemini model" onchange="setSelectedModel(this.value)">
+      <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+      <option value="gemini-4-argon">gemini-4-argon</option>
+      <option value="gemini-4-carbon">gemini-4-carbon</option>
+      <option value="gemini-4-neon">gemini-4-neon</option>
+      <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+    </select>
+  </nav>
+
+  <main>
+    <!-- CHAT WORKSPACE -->
+    <section id="view-chat" class="view active">
+      <div class="chat-toolbar">
+        <div class="mode-toggle" role="group" aria-label="Response style">
+          <button id="mode-tumblr" class="bubbly active" type="button" onclick="setDisplayMode('tumblr')">Tumblr Fic Card</button>
+          <button id="mode-bubble" class="bubbly" type="button" onclick="setDisplayMode('bubble')">Chat Bubble</button>
+        </div>
+        <button class="ghost-pill bubbly" type="button" onclick="clearChat()">Clear chat</button>
+      </div>
+
+      <div id="chat-stream" class="chat-stream"></div>
+
+      <div class="composer-box">
+        <div id="staged-files" class="staged-files"></div>
+        <div class="composer-row">
+          <input id="file-picker" type="file" multiple accept="image/*,video/*,.txt,.md,.json,.csv" style="display:none" onchange="handleFileSelection(this.files)">
+          <button class="icon-circle bubbly" type="button" title="Attach image, video, or text file" aria-label="Attach file" onclick="document.getElementById('file-picker').click()">＋</button>
+          <textarea id="chat-input" rows="1" placeholder="Ask for a scene, drop a prompt, or attach mood media..." onkeydown="handleComposerKey(event)" oninput="autoResizeTextarea(this)"></textarea>
+          <button id="send-btn" class="send-circle bubbly" type="button" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING & MEMORY WORKSPACE -->
+    <section id="view-train" class="view">
+      <div class="panel-card">
+        <h3>Style Rules</h3>
+        <p class="panel-desc">Tell FicStudio how you like your prose paced, POV, dialogue rhythm, tension, and phrases to avoid.</p>
+        <textarea id="style-rules-input" class="train-textarea" placeholder="Example: Third-person limited, slow-burn tension, natural banter, avoid purple melodrama or cliché metaphors."></textarea>
+      </div>
+
+      <div class="panel-card">
+        <h3>Writing Samples (Few-Shot Examples)</h3>
+        <p class="panel-desc">Paste short scenes or excerpts written in the exact voice you want the model to learn from.</p>
+        <textarea id="writing-samples-input" class="train-textarea" placeholder="Paste 1-3 short example scenes here..."></textarea>
+      </div>
+
+      <div class="panel-card">
+        <h3>Lore &amp; Canon Memory</h3>
+        <p class="panel-desc">Keep character voices, world/canon facts, relationship dynamics, and current plot threads in mind.</p>
+        <textarea id="lore-memory-input" class="train-textarea" placeholder="Characters, canon rules, setting details, and ongoing plot beats..."></textarea>
+      </div>
+
+      <div class="train-actions">
+        <button class="primary-pill bubbly" type="button" onclick="saveTrainingData(true)">Save training &amp; memory</button>
+        <button id="distill-btn" class="secondary-pill bubbly" type="button" onclick="distillChatIntoMemory()">Distill Chat into Memory</button>
+      </div>
+      <div id="train-status" class="status-note"></div>
+    </section>
+  </main>
+</div>
+
+<!-- API KEY & BACKUP MODAL -->
+<div id="api-modal" class="modal-backdrop" onclick="if(event.target===this)closeApiModal()">
+  <div class="modal">
+    <h3>Gemini API Key &amp; Backup</h3>
+    <p>Stored locally in your browser on this device. No server proxy is used.</p>
+    <input id="api-key-input" type="password" placeholder="Paste your Gemini API key (AIza...)" autocomplete="off">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary-pill bubbly" type="button" onclick="saveApiKey()">Save key</button>
+      <button class="secondary-pill bubbly" type="button" onclick="testApiConnection()">Test connection</button>
+    </div>
+    <div id="api-status" class="status-note"></div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <p style="margin-bottom:8px">Export or import your training rules, memory, and chat history as JSON.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="secondary-pill bubbly" type="button" onclick="exportAllJson()">Export JSON</button>
+      <button class="secondary-pill bubbly" type="button" onclick="document.getElementById('import-json-input').click()">Import JSON</button>
+      <input id="import-json-input" type="file" accept=".json,application/json" style="display:none" onchange="importAllJson(this.files)">
+    </div>
+
+    <div class="modal-row">
+      <button class="secondary-pill bubbly" type="button" onclick="closeApiModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEYS = {
+  apiKey: "ficstudio_gemini_api_key_v1",
+  model: "ficstudio_model_v1",
+  theme: "ficstudio_theme_v1",
+  displayMode: "ficstudio_display_mode_v1",
+  styleRules: "ficstudio_style_rules_v1",
+  writingSamples: "ficstudio_writing_samples_v1",
+  loreMemory: "ficstudio_lore_memory_v1",
+  messages: "ficstudio_messages_v1"
+};
+
+let state = {
+  apiKey: localStorage.getItem(STORAGE_KEYS.apiKey) || "",
+  model: localStorage.getItem(STORAGE_KEYS.model) || "gemini-4-hydrogen",
+  theme: localStorage.getItem(STORAGE_KEYS.theme) || "light",
+  displayMode: localStorage.getItem(STORAGE_KEYS.displayMode) || "tumblr",
+  styleRules: localStorage.getItem(STORAGE_KEYS.styleRules) || "",
+  writingSamples: localStorage.getItem(STORAGE_KEYS.writingSamples) || "",
+  loreMemory: localStorage.getItem(STORAGE_KEYS.loreMemory) || "",
+  messages: [],
+  stagedFiles: [],
+  isSending: false
+};
+
+try {
+  const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || "[]");
+  if (Array.isArray(parsed)) state.messages = parsed;
+} catch (err) {
+  state.messages = [];
+}
+
+/* BUBBLY TAP + TOP TOAST (DISMISSES ON SCROLL) */
+let toastTimer = null;
+let toastHideTimer = null;
+
+function hideToast(immediate = false) {
+  const toast = document.getElementById("save-toast");
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  clearTimeout(toastHideTimer);
+  if (!toast.classList.contains("is-showing") && !toast.classList.contains("is-leaving")) return;
+  if (immediate) {
+    toast.classList.remove("is-showing", "is-leaving");
+    return;
+  }
+  toast.classList.remove("is-showing");
+  toast.classList.add("is-leaving");
+  toastHideTimer = setTimeout(() => toast.classList.remove("is-leaving"), 280);
+}
+
+function showSavedToast(label = "Saved") {
+  const toast = document.getElementById("save-toast");
+  const text = document.getElementById("save-toast-text");
+  if (!toast || !text) return;
+  text.textContent = label;
+  clearTimeout(toastTimer);
+  clearTimeout(toastHideTimer);
+  toast.classList.remove("is-leaving", "is-showing");
+  void toast.offsetWidth;
+  toast.classList.add("is-showing");
+  toastTimer = setTimeout(() => hideToast(false), 1750);
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest(".bubbly") : null;
+  if (!btn) return;
+  btn.classList.remove("is-bubbling");
+  void btn.offsetWidth;
+  btn.classList.add("is-bubbling");
+  setTimeout(() => btn.classList.remove("is-bubbling"), 175);
+});
+
+window.addEventListener("scroll", () => hideToast(true), { passive: true });
+document.addEventListener("scroll", () => hideToast(true), { passive: true, capture: true });
+
+/* THEME & NAVIGATION */
+function setAppTheme(theme) {
+  const allowed = ["light", "lavender", "blush", "mint", "dark"];
+  const chosen = allowed.includes(theme) ? theme : "light";
+  state.theme = chosen;
+  document.body.className = "theme-" + chosen;
+  document.getElementById("theme-picker").value = chosen;
+  localStorage.setItem(STORAGE_KEYS.theme, chosen);
+  showSavedToast("Theme saved");
+}
+
+function switchTab(tab) {
+  const isChat = tab === "chat";
+  document.getElementById("view-chat").classList.toggle("active", isChat);
+  document.getElementById("view-train").classList.toggle("active", !isChat);
+  document.getElementById("tab-chat").classList.toggle("active", isChat);
+  document.getElementById("tab-train").classList.toggle("active", !isChat);
+}
+
+function setSelectedModel(model) {
+  state.model = model || "gemini-4-hydrogen";
+  document.getElementById("model-picker").value = state.model;
+  localStorage.setItem(STORAGE_KEYS.model, state.model);
+  showSavedToast("Model updated");
+}
+
+function setDisplayMode(mode) {
+  state.displayMode = mode === "bubble" ? "bubble" : "tumblr";
+  localStorage.setItem(STORAGE_KEYS.displayMode, state.displayMode);
+  document.getElementById("mode-tumblr").classList.toggle("active", state.displayMode === "tumblr");
+  document.getElementById("mode-bubble").classList.toggle("active", state.displayMode === "bubble");
+  renderChat();
+}
+
+/* API MODAL & BACKUP */
+function updateApiButtonBadge() {
+  const btn = document.getElementById("api-modal-btn");
+  if (!btn) return;
+  if (state.apiKey) {
+    btn.textContent = "API Key ✓";
+    btn.classList.add("active-key");
+  } else {
+    btn.textContent = "API Key";
+    btn.classList.remove("active-key");
+  }
+}
+
+function openApiModal() {
+  document.getElementById("api-key-input").value = state.apiKey;
+  document.getElementById("api-status").textContent = state.apiKey ? "Key saved locally on this device." : "No key saved yet.";
+  document.getElementById("api-modal").classList.add("show");
+}
+
+function closeApiModal() {
+  document.getElementById("api-modal").classList.remove("show");
+}
+
+function saveApiKey() {
+  const val = document.getElementById("api-key-input").value.trim();
+  state.apiKey = val;
+  localStorage.setItem(STORAGE_KEYS.apiKey, val);
+  updateApiButtonBadge();
+  document.getElementById("api-status").textContent = val ? "Saved locally in localStorage." : "Cleared local API key.";
+  showSavedToast("API key saved");
+}
+
+async function testApiConnection() {
+  const key = document.getElementById("api-key-input").value.trim() || state.apiKey;
+  const statusEl = document.getElementById("api-status");
+  if (!key) {
+    statusEl.textContent = "Enter a Gemini API key first.";
+    return;
+  }
+  statusEl.textContent = "Testing connection with " + state.model + "...";
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(key)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: "Reply with just: OK" }] }]
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) {
+      statusEl.textContent = "Error: " + (data.error?.message || res.status);
+      return;
+    }
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Connected";
+    statusEl.textContent = "Connected! Model replied: " + reply.trim();
+  } catch (err) {
+    statusEl.textContent = "Network error while testing API key.";
+  }
+}
+
+function exportAllJson() {
+  syncTrainingInputsToState();
+  const payload = {
+    app: "FicStudio",
+    exportedAt: new Date().toISOString(),
+    model: state.model,
+    theme: state.theme,
+    displayMode: state.displayMode,
+    training: {
+      styleRules: state.styleRules,
+      writingSamples: state.writingSamples,
+      loreMemory: state.loreMemory
+    },
+    messages: state.messages
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ficstudio-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showSavedToast("JSON exported");
+}
+
+function importAllJson(fileList) {
+  const file = fileList && fileList[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || "{}"));
+      if (parsed.training) {
+        state.styleRules = parsed.training.styleRules || "";
+        state.writingSamples = parsed.training.writingSamples || "";
+        state.loreMemory = parsed.training.loreMemory || "";
+      }
+      if (Array.isArray(parsed.messages)) {
+        state.messages = parsed.messages;
+      }
+      if (parsed.model) setSelectedModel(parsed.model);
+      if (parsed.theme) setAppTheme(parsed.theme);
+      if (parsed.displayMode) setDisplayMode(parsed.displayMode);
+
+      persistTraining();
+      persistMessages();
+      populateTrainingInputs();
+      renderChat();
+      document.getElementById("api-status").textContent = "Imported backup successfully.";
+      showSavedToast("Backup imported");
+    } catch (err) {
+      document.getElementById("api-status").textContent = "Could not parse that JSON file.";
+    }
+  };
+  reader.readAsText(file);
+  document.getElementById("import-json-input").value = "";
+}
+
+/* TRAINING & MEMORY */
+function populateTrainingInputs() {
+  document.getElementById("style-rules-input").value = state.styleRules;
+  document.getElementById("writing-samples-input").value = state.writingSamples;
+  document.getElementById("lore-memory-input").value = state.loreMemory;
+}
+
+function syncTrainingInputsToState() {
+  state.styleRules = document.getElementById("style-rules-input").value;
+  state.writingSamples = document.getElementById("writing-samples-input").value;
+  state.loreMemory = document.getElementById("lore-memory-input").value;
+}
+
+function persistTraining() {
+  localStorage.setItem(STORAGE_KEYS.styleRules, state.styleRules);
+  localStorage.setItem(STORAGE_KEYS.writingSamples, state.writingSamples);
+  localStorage.setItem(STORAGE_KEYS.loreMemory, state.loreMemory);
+}
+
+function saveTrainingData(showToast = true) {
+  syncTrainingInputsToState();
+  persistTraining();
+  document.getElementById("train-status").textContent = "Saved style rules, writing samples, and canon memory.";
+  if (showToast) showSavedToast("Memory saved");
+}
+
+function buildSystemInstruction() {
+  syncTrainingInputsToState();
+  const sections = [
+    "You are FicStudio, a creative writing and fanfiction assistant tailored to the user's trained voice and lore.",
+    "When writing stories or scenes, format your response cleanly so it works well as a Tumblr-style fic post:\nStart the first line with 'Title: <short story or scene title>'\nWrite the prose clearly with natural paragraph breaks.\nEnd the last line with 'Tags: #tag1 #tag2 #tag3 #tag4'"
+  ];
+  if (state.styleRules.trim()) {
+    sections.push("STYLE RULES:\n" + state.styleRules.trim());
+  }
+  if (state.writingSamples.trim()) {
+    sections.push("WRITING SAMPLES (match the tone, cadence, and dialogue feel without copying lines verbatim):\n" + state.writingSamples.trim());
+  }
+  if (state.loreMemory.trim()) {
+    sections.push("LORE & CANON MEMORY:\n" + state.loreMemory.trim());
+  }
+  return sections.join("\n\n");
+}
+
+async function distillChatIntoMemory() {
+  const statusEl = document.getElementById("train-status");
+  if (!state.apiKey) {
+    statusEl.textContent = "Add your Gemini API key first (top-right API Key button).";
+    return;
+  }
+  if (!state.messages.length) {
+    statusEl.textContent = "No chat messages yet to distill.";
+    return;
+  }
+  statusEl.textContent = "Distilling conversation into Lore & Canon Memory...";
+  try {
+    const transcript = state.messages
+      .slice(-16)
+      .map(m => `${m.role === "user" ? "User" : "FicStudio"}: ${m.text || ""}`)
+      .join("\n\n");
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: "Extract concise, factual canon notes, character dynamics, setting details, and plot developments from the transcript. Keep bullet points crisp and merge thoughtfully with any existing lore."
+            }]
+          },
+          contents: [{
+            role: "user",
+            parts: [{
+              text: `Existing Lore & Canon Memory:\n${state.loreMemory || "(none)"}\n\nRecent Transcript:\n${transcript}\n\nReturn updated Lore & Canon Memory notes.`
+            }]
+          }]
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) {
+      statusEl.textContent = "Could not distill chat: " + (data.error?.message || res.status);
+      return;
+    }
+    const extracted = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (extracted) {
+      state.loreMemory = extracted;
+      document.getElementById("lore-memory-input").value = state.loreMemory;
+      persistTraining();
+      statusEl.textContent = "Updated Lore & Canon Memory from chat.";
+      showSavedToast("Memory updated");
+    }
+  } catch (err) {
+    statusEl.textContent = "Error while distilling chat into memory.";
+  }
+}
+
+/* FILE ATTACHMENTS */
+function handleFileSelection(fileList) {
+  const files = Array.from(fileList || []);
+  files.forEach((file) => {
+    const isText = file.type.startsWith("text/") || /\.(md|json|csv|txt)$/i.test(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (isText) {
+        state.stagedFiles.push({
+          id: String(Date.now() + Math.random()),
+          name: file.name,
+          mimeType: file.type || "text/plain",
+          kind: "text",
+          textContent: String(reader.result || "").slice(0, 20000)
+        });
+      } else {
+        const dataUrl = String(reader.result || "");
+        const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+        const kind = file.type.startsWith("video/") ? "video" : (file.type.startsWith("image/") ? "image" : "file");
+        state.stagedFiles.push({
+          id: String(Date.now() + Math.random()),
+          name: file.name,
+          mimeType: file.type || "application/octet-stream",
+          kind,
+          base64,
+          previewUrl: dataUrl
+        });
+      }
+      renderStagedFiles();
+    };
+    if (isText) {
+      reader.readAsText(file);
+    } else {
+      reader.readAsDataURL(file);
+    }
+  });
+  document.getElementById("file-picker").value = "";
+}
+
+function removeStagedFile(id) {
+  state.stagedFiles = state.stagedFiles.filter(f => f.id !== id);
+  renderStagedFiles();
+}
+
+function renderStagedFiles() {
+  const wrap = document.getElementById("staged-files");
+  if (!state.stagedFiles.length) {
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.innerHTML = state.stagedFiles.map(f => `
+    <span class="staged-item">
+      <span>${f.kind === "image" ? "🖼" : f.kind === "video" ? "🎬" : "📄"} ${escapeHTML(f.name)}</span>
+      <button type="button" aria-label="Remove attachment" onclick="removeStagedFile('${f.id}')">×</button>
+    </span>
+  `).join("");
+}
+
+/* CHAT RENDERING & TUMBLR POST PARSER */
+function escapeHTML(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function parseTumblrFic(rawText) {
+  const lines = String(rawText || "").split(/\r?\n/);
+  let title = "";
+  let tags = [];
+  const bodyLines = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (i === 0 && /^title\s*:/i.test(line)) {
+      title = line.replace(/^title\s*:/i, "").trim();
+      continue;
+    }
+    if (i === lines.length - 1 && /^tags?\s*:/i.test(line)) {
+      const rawTags = line.replace(/^tags?\s*:/i, "").trim();
+      tags = rawTags
+        .split(/[\s,]+/)
+        .map(t => t.replace(/^#+/, "").trim())
+        .filter(Boolean);
+      continue;
+    }
+    bodyLines.push(lines[i]);
+  }
+
+  let body = bodyLines.join("\n").trim();
+  if (!tags.length) {
+    const inlineTags = body.match(/#[A-Za-z0-9_-]{2,}/g);
+    if (inlineTags && inlineTags.length) {
+      tags = inlineTags.slice(0, 6).map(t => t.replace(/^#+/, ""));
+    }
+  }
+  if (!title) {
+    title = "Untitled Fic Draft";
+  }
+
+  return { title, body, tags };
+}
+
+function renderAttachmentsHtml(attachments) {
+  if (!Array.isArray(attachments) || !attachments.length) return "";
+  return `<div class="attachments-strip">` + attachments.map(att => {
+    if (att.kind === "image" && att.previewUrl) {
+      return `<img class="att-media-img" src="${att.previewUrl}" alt="${escapeHTML(att.name)}">`;
+    }
+    if (att.kind === "video" && att.previewUrl) {
+      return `<video class="att-media-vid" src="${att.previewUrl}" controls playsinline></video>`;
+    }
+    return `<span class="att-file-pill">📄 ${escapeHTML(att.name)}</span>`;
+  }).join("") + `</div>`;
+}
+
+function renderChat() {
+  const stream = document.getElementById("chat-stream");
+  if (!state.messages.length) {
+    stream.innerHTML = `
+      <div class="empty-state">
+        <h2>Welcome to FicStudio</h2>
+        <p>Train your style &amp; canon memory in the next tab, add your Gemini API key above, and drop prompts or mood media here.</p>
+        <div class="starter-chips">
+          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a slow-burn late-night kitchen scene with soft banter.')">Late-night kitchen scene</button>
+          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a dramatic reunion fic scene based on our lore.')">Dramatic reunion</button>
+          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Give me 3 angst/comfort prompt ideas matching my style rules.')">Angst/comfort prompts</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  stream.innerHTML = state.messages.map((m, idx) => {
+    if (m.role === "user") {
+      return `
+        <div class="msg-row">
+          <div class="msg-user">
+            ${m.text ? `<div>${escapeHTML(m.text)}</div>` : ""}
+            ${renderAttachmentsHtml(m.attachments)}
+          </div>
+        </div>
+      `;
+    }
+
+    if (state.displayMode === "bubble") {
+      return `
+        <div class="msg-row">
+          <div class="msg-bubble-ai">${escapeHTML(m.text)}</div>
+          <div style="padding-left:6px">
+            <button class="mini-btn bubbly" type="button" onclick="copyAssistantText(${idx})">Copy</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const parsed = parseTumblrFic(m.text);
+    const tagHtml = parsed.tags.length
+      ? `<div class="tumblr-tags">${parsed.tags.map(t => `<span class="tumblr-tag">#${escapeHTML(t)}</span>`).join("")}</div>`
+      : "";
+
+    return `
+      <div class="msg-row">
+        <article class="tumblr-card">
+          <div class="tumblr-head">
+            <div class="tumblr-blog">
+              <div class="tumblr-avatar">FS</div>
+              <div>
+                <div class="tumblr-handle">@ficstudio</div>
+                <div class="tumblr-sub">${escapeHTML(m.model || state.model)}</div>
+              </div>
+            </div>
+            <span class="tumblr-sub">fic post</span>
+          </div>
+          <div class="tumblr-title">${escapeHTML(parsed.title)}</div>
+          <div class="tumblr-body">${escapeHTML(parsed.body)}</div>
+          ${tagHtml}
+          <div class="tumblr-foot">
+            <span>${escapeHTML(String(m.notes || 1))} notes</span>
+            <div class="tumblr-actions">
+              <button class="mini-btn bubbly" type="button" onclick="copyAssistantText(${idx})">Copy fic</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    `;
+  }).join("");
+}
+
+function useStarterPrompt(promptText) {
+  const input = document.getElementById("chat-input");
+  input.value = promptText;
+  autoResizeTextarea(input);
+  input.focus();
+}
+
+function copyAssistantText(index) {
+  const msg = state.messages[index];
+  if (!msg || !msg.text) return;
+  const temp = document.createElement("textarea");
+  temp.value = msg.text;
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  try { document.execCommand("copy"); } catch (err) {}
+  temp.remove();
+  showSavedToast("Copied to clipboard");
+}
+
+function persistMessages() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(state.messages));
+  } catch (err) {
+    // If large video/image attachments exceed localStorage quota, keep text history gracefully
+    const slim = state.messages.map(m => ({
+      ...m,
+      attachments: (m.attachments || []).map(a => ({
+        name: a.name,
+        kind: a.kind,
+        mimeType: a.mimeType,
+        textContent: a.textContent
+      }))
+    }));
+    try { localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(slim)); } catch (e2) {}
+  }
+}
+
+function clearChat() {
+  state.messages = [];
+  persistMessages();
+  renderChat();
+  showSavedToast("Chat cleared");
+}
+
+function autoResizeTextarea(el) {
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight, 150) + "px";
+}
+
+function handleComposerKey(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+async function sendMessage() {
+  if (state.isSending) return;
+  const input = document.getElementById("chat-input");
+  const text = input.value.trim();
+  const attachments = [...state.stagedFiles];
+
+  if (!text && !attachments.length) return;
+  if (!state.apiKey) {
+    openApiModal();
+    document.getElementById("api-status").textContent = "Add your Gemini API key first to chat.";
+    return;
+  }
+
+  const userMsg = {
+    role: "user",
+    text,
+    attachments,
+    ts: Date.now()
+  };
+
+  state.messages.push(userMsg);
+  state.stagedFiles = [];
+  renderStagedFiles();
+  input.value = "";
+  autoResizeTextarea(input);
+  persistMessages();
+  renderChat();
+
+  const stream = document.getElementById("chat-stream");
+  stream.scrollTop = stream.scrollHeight;
+
+  state.isSending = true;
+  const sendBtn = document.getElementById("send-btn");
+  sendBtn.textContent = "...";
+
+  try {
+    const contents = state.messages.slice(-14).map((m) => {
+      const parts = [];
+      let combinedText = m.text || "";
+      for (const att of (m.attachments || [])) {
+        if (att.kind === "text" && att.textContent) {
+          combinedText += `\n\n[Attached file: ${att.name}]\n${att.textContent}`;
+        } else if (att.base64 && att.mimeType) {
+          parts.push({
+            inlineData: {
+              mimeType: att.mimeType,
+              data: att.base64
+            }
+          });
+        }
+      }
+      if (combinedText.trim()) {
+        parts.push({ text: combinedText.trim() });
+      }
+      return {
+        role: m.role === "user" ? "user" : "model",
+        parts: parts.length ? parts : [{ text: "(attachment)" }]
+      };
+    });
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: buildSystemInstruction() }]
+          },
+          contents
+        })
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error?.message || ("HTTP " + res.status));
+    }
+
+    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || "(Empty response)";
+    state.messages.push({
+      role: "assistant",
+      text: replyText.trim(),
+      model: state.model,
+      notes: Math.floor(12 + Math.random() * 180),
+      ts: Date.now()
+    });
+    persistMessages();
+    renderChat();
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  } catch (err) {
+    state.messages.push({
+      role: "assistant",
+      text: "Title: Connection Note\nCouldn't reach Gemini: " + (err.message || "Unknown error") + "\nTags: #error #checkapikey",
+      model: state.model,
+      notes: 1,
+      ts: Date.now()
+    });
+    persistMessages();
+    renderChat();
+  } finally {
+    state.isSending = false;
+    sendBtn.textContent = "Send";
+  }
+}
+
+/* INIT */
+function initApp() {
+  document.body.className = "theme-" + state.theme;
+  document.getElementById("theme-picker").value = state.theme;
+  document.getElementById("model-picker").value = state.model;
+  document.getElementById("mode-tumblr").classList.toggle("active", state.displayMode === "tumblr");
+  document.getElementById("mode-bubble").classList.toggle("active", state.displayMode === "bubble");
+  populateTrainingInputs();
+  updateApiButtonBadge();
+  renderChat();
+}
+
+window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>
