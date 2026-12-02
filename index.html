@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FicStudio">
+<meta name="theme-color" content="#8278d9">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>FicStudio</title>
 <style>
 :root {
@@ -10,51 +16,45 @@
   --surface: #ffffff;
   --surface2: #f0efec;
   --text: #282a31;
-  --muted: #85858e;
-  --line: #e8e6e2;
+  --muted: #7f7f89;
+  --line: #e5e2dd;
   --accent: #8278d9;
   --accent-soft: #eeecfb;
-  --shadow: 0 5px 24px rgba(30, 25, 55, .055);
+  --shadow: 0 6px 24px rgba(30, 25, 55, 0.06);
 }
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  height: 100dvh;
   margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  transition: background .2s ease, color .2s ease;
+  transition: background 0.22s ease, color 0.22s ease;
 }
 
-body.theme-dark {
-  --bg: #17181e;
-  --surface: #22232b;
-  --surface2: #2b2c35;
-  --text: #f2f1f6;
-  --muted: #a09fac;
-  --line: #363741;
-  --accent: #a69aff;
-  --accent-soft: #343044;
-  --shadow: 0 5px 24px rgba(0, 0, 0, .2);
-}
-
+/* Theme palettes */
 body.theme-light {
-  --bg: #f8f8f7;
+  --bg: #f7f7f5;
   --surface: #ffffff;
-  --surface2: #f0f0ee;
+  --surface2: #efefe9;
   --text: #27282d;
-  --muted: #85858e;
-  --line: #e8e8e5;
+  --muted: #7d7e87;
+  --line: #e6e5e0;
   --accent: #6e72c9;
   --accent-soft: #ededfa;
+  --shadow: 0 6px 24px rgba(30, 28, 52, 0.05);
 }
 
 body.theme-lavender {
@@ -62,11 +62,11 @@ body.theme-lavender {
   --surface: #fbf9ff;
   --surface2: #e9e3f4;
   --text: #302b40;
-  --muted: #898197;
-  --line: #ded6ec;
+  --muted: #847c93;
+  --line: #dcd3ec;
   --accent: #8971d4;
   --accent-soft: #e9e0fb;
-  --shadow: 0 5px 24px rgba(67, 45, 112, .08);
+  --shadow: 0 6px 24px rgba(67, 45, 112, 0.08);
 }
 
 body.theme-blush {
@@ -74,10 +74,11 @@ body.theme-blush {
   --surface: #fffafa;
   --surface2: #f3e5e5;
   --text: #3b3035;
-  --muted: #9b858d;
-  --line: #ead9dc;
+  --muted: #937d85;
+  --line: #e8d5d9;
   --accent: #ce8198;
   --accent-soft: #f6e1e9;
+  --shadow: 0 6px 24px rgba(98, 45, 65, 0.07);
 }
 
 body.theme-mint {
@@ -85,10 +86,23 @@ body.theme-mint {
   --surface: #fbfffc;
   --surface2: #e2eee6;
   --text: #293b32;
-  --muted: #809187;
-  --line: #d6e5da;
+  --muted: #788a80;
+  --line: #d4e4d8;
   --accent: #579d7a;
   --accent-soft: #dcefe3;
+  --shadow: 0 6px 24px rgba(34, 78, 56, 0.07);
+}
+
+body.theme-dark {
+  --bg: #16171d;
+  --surface: #21222a;
+  --surface2: #2a2b35;
+  --text: #f2f1f6;
+  --muted: #9f9eab;
+  --line: #353642;
+  --accent: #a69aff;
+  --accent-soft: #332f45;
+  --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
 }
 
 button, input, select, textarea {
@@ -97,16 +111,87 @@ button, input, select, textarea {
 
 button {
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-/* Bubbly spring tap on buttons */
+/* Keep form controls at >= 16px on iOS so tapping never triggers auto-zoom */
+input, textarea, select {
+  font-size: 16px;
+}
+
+/* Smooth scrollable areas with no rubber-band bleed and hidden scrollbars */
+.scroll-area {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bubbly spring tap animation */
 .bubbly {
-  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color .18s ease, opacity .18s ease;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, opacity 0.18s ease;
 }
 
 .bubbly.is-bubbling {
-  transform: scale(0.9);
+  transform: scale(0.91);
+}
+
+/* Launch Splash Screen */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg);
+  color: var(--text);
+  transition: opacity 380ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms ease;
+}
+
+#splash-screen.is-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-badge {
+  width: 74px;
+  height: 74px;
+  border-radius: 24px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  box-shadow: 0 14px 32px rgba(130, 120, 217, 0.28);
+  animation: splashPulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes splashPulse {
+  from { transform: scale(0.97); }
+  to { transform: scale(1.04); }
+}
+
+.splash-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.splash-sub {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 /* Top bubble-in / bubble-out notification pill */
@@ -123,7 +208,7 @@ button {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
-  box-shadow: 0 12px 28px rgba(20, 18, 38, .16);
+  box-shadow: 0 12px 28px rgba(20, 18, 38, 0.16);
   font-size: 13px;
   font-weight: 700;
   pointer-events: none;
@@ -155,36 +240,37 @@ button {
     transform 260ms cubic-bezier(0.36, 0, 0.66, -0.56);
 }
 
+/* Main App Frame */
 .app {
-  max-width: 900px;
-  min-height: 100dvh;
+  max-width: 920px;
+  height: 100dvh;
   margin: 0 auto;
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .topbar {
-  height: 62px;
-  padding: 0 18px;
+  min-height: 60px;
+  padding: 8px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  flex-shrink: 0;
 }
 
 .brand {
   font-size: 21px;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: -0.8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .brand span {
@@ -194,7 +280,8 @@ button {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  flex-wrap: wrap;
 }
 
 .pill-btn {
@@ -202,8 +289,8 @@ button {
   background: var(--surface2);
   color: var(--text);
   border-radius: 999px;
-  padding: 7px 13px;
-  font-size: 12px;
+  padding: 7px 12px;
+  font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -214,15 +301,16 @@ button {
   border-color: transparent;
 }
 
-.theme-select {
+.theme-select, .model-select {
   border: 1px solid var(--line);
   background: var(--surface2);
   color: var(--text);
   border-radius: 999px;
-  padding: 7px 11px;
-  font-size: 12px;
+  padding: 7px 12px;
+  font-size: 16px;
   font-weight: 600;
   outline: none;
+  max-width: 195px;
 }
 
 .nav {
@@ -230,24 +318,26 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .nav-tabs {
   display: flex;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .nav-tabs button {
   border: 0;
   background: transparent;
   color: var(--muted);
-  padding: 8px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -256,28 +346,20 @@ button {
   color: var(--accent);
 }
 
-.model-select {
-  border: 1px solid var(--line);
-  background: var(--surface2);
-  color: var(--text);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  max-width: 195px;
-  outline: none;
-}
-
 main {
   flex: 1;
-  padding: 18px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  padding: 14px 16px;
 }
 
 .view {
   display: none;
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .view.active {
@@ -285,14 +367,15 @@ main {
   flex-direction: column;
 }
 
-/* Chat view */
+/* Chat View */
 .chat-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .mode-toggle {
@@ -330,31 +413,32 @@ main {
 
 .chat-stream {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
 }
 
 .empty-state {
   background: var(--surface);
   border: 1px dashed var(--line);
-  border-radius: 20px;
-  padding: 26px 18px;
+  border-radius: 22px;
+  padding: 24px 18px;
   text-align: center;
   box-shadow: var(--shadow);
 }
 
 .empty-state h2 {
   margin: 0 0 6px;
-  font-size: 18px;
+  font-size: 19px;
   letter-spacing: -0.4px;
 }
 
 .empty-state p {
   margin: 0 auto 14px;
-  max-width: 460px;
-  font-size: 13px;
+  max-width: 480px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -370,8 +454,8 @@ main {
   background: var(--surface2);
   color: var(--text);
   border-radius: 999px;
-  padding: 7px 13px;
-  font-size: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -383,27 +467,27 @@ main {
 
 .msg-user {
   align-self: flex-end;
-  max-width: min(88%, 600px);
+  max-width: min(88%, 620px);
   background: var(--accent);
   color: #ffffff;
   border-radius: 20px 20px 6px 20px;
   padding: 12px 16px;
   box-shadow: var(--shadow);
-  font-size: 14px;
+  font-size: 15px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .msg-bubble-ai {
   align-self: flex-start;
-  max-width: min(92%, 680px);
+  max-width: min(92%, 700px);
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 20px 20px 20px 6px;
   padding: 14px 16px;
   box-shadow: var(--shadow);
-  font-size: 14px;
+  font-size: 15px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -412,7 +496,7 @@ main {
 .tumblr-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 22px;
   box-shadow: var(--shadow);
   overflow: hidden;
   max-width: 100%;
@@ -436,9 +520,9 @@ main {
 }
 
 .tumblr-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
   display: grid;
@@ -457,21 +541,21 @@ main {
 }
 
 .tumblr-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .tumblr-title {
   padding: 15px 18px 0;
   font-size: 19px;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: -0.4px;
 }
 
 .tumblr-body {
   padding: 10px 18px 14px;
   font-size: 15px;
-  line-height: 1.72;
+  line-height: 1.74;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -485,10 +569,10 @@ main {
 
 .tumblr-tag {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
@@ -515,8 +599,8 @@ main {
   background: var(--surface);
   color: var(--text);
   border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 11px;
+  padding: 6px 12px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -528,8 +612,8 @@ main {
 }
 
 .att-media-img {
-  max-width: 220px;
-  max-height: 180px;
+  max-width: 230px;
+  max-height: 185px;
   border-radius: 14px;
   border: 1px solid var(--line);
   display: block;
@@ -537,8 +621,8 @@ main {
 }
 
 .att-media-vid {
-  max-width: 250px;
-  max-height: 190px;
+  max-width: 260px;
+  max-height: 195px;
   border-radius: 14px;
   border: 1px solid var(--line);
   display: block;
@@ -563,18 +647,20 @@ main {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 12px;
+  padding: 10px 12px;
   box-shadow: var(--shadow);
-  position: sticky;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
-  z-index: 15;
+  flex-shrink: 0;
 }
 
 .staged-files {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+}
+
+.staged-files:empty {
+  display: none;
 }
 
 .staged-item {
@@ -595,6 +681,7 @@ main {
   color: var(--muted);
   font-weight: 800;
   padding: 0 2px;
+  font-size: 16px;
 }
 
 .composer-row {
@@ -605,50 +692,56 @@ main {
 
 #chat-input {
   flex: 1;
-  min-height: 46px;
-  max-height: 150px;
+  min-height: 44px;
+  max-height: 140px;
   resize: none;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 16px;
   padding: 10px 13px;
   background: var(--surface2);
   color: var(--text);
   outline: none;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
 .icon-circle {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface2);
   color: var(--text);
   display: grid;
   place-items: center;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .send-circle {
-  height: 42px;
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 18px;
   border-radius: 999px;
   border: 0;
   background: var(--accent);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-/* Training & Memory cards */
+/* Training & Memory Scroll Container */
+.train-scroll {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 18px;
+}
+
 .panel-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 16px;
   box-shadow: var(--shadow);
   margin-bottom: 14px;
@@ -656,13 +749,13 @@ main {
 
 .panel-card h3 {
   margin: 0 0 4px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 750;
 }
 
 .panel-desc {
   margin: 0 0 11px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -676,7 +769,7 @@ main {
   background: var(--surface2);
   color: var(--text);
   outline: none;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -684,7 +777,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .primary-pill {
@@ -693,7 +786,7 @@ main {
   color: #ffffff;
   border-radius: 999px;
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -703,19 +796,27 @@ main {
   color: var(--text);
   border-radius: 999px;
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
 }
 
-/* Modal for API Key & Export/Import */
+.status-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* Modals */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(17, 18, 26, .55);
+  background: rgba(15, 16, 24, 0.58);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 16px;
   z-index: 60;
 }
 
@@ -724,14 +825,13 @@ main {
 }
 
 .modal {
-  width: min(100%, 420px);
+  width: min(100%, 480px);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 20px;
   box-shadow: var(--shadow);
-  max-height: 88dvh;
-  overflow-y: auto;
+  max-height: 86dvh;
 }
 
 .modal h3 {
@@ -742,21 +842,54 @@ main {
 
 .modal p {
   margin: 0 0 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
+.modal label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+
 .modal input[type="password"],
-.modal input[type="text"] {
+.modal input[type="text"],
+.modal select {
   width: 100%;
   border: 1px solid var(--line);
   background: var(--surface2);
   color: var(--text);
   border-radius: 12px;
-  padding: 11px 12px;
-  font-size: 14px;
+  padding: 10px 12px;
+  font-size: 16px;
   outline: none;
   margin-bottom: 10px;
+}
+
+.code-snippet-box {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 8px 0 12px;
+  color: var(--text);
+}
+
+.steps-list {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.steps-list li {
+  margin-bottom: 6px;
 }
 
 .modal-row {
@@ -767,35 +900,35 @@ main {
   margin-top: 12px;
 }
 
-.status-note {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--muted);
-  min-height: 18px;
-}
-
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   main {
-    padding: 14px;
+    padding: 12px;
   }
   .topbar {
-    padding: 0 12px;
+    padding: 8px 12px;
   }
   .nav {
     padding: 8px 12px;
   }
-  .model-select {
-    max-width: 155px;
-    font-size: 11px;
+  .theme-select, .model-select {
+    max-width: 150px;
   }
 }
 </style>
 </head>
-<body class="theme-light">
+<body class="theme-system">
 
+<!-- Launch Splash Screen -->
+<div id="splash-screen" aria-hidden="true">
+  <div class="splash-badge">FS</div>
+  <div class="splash-title">ficstudio.</div>
+  <div class="splash-sub">loading your drafts &amp; canon...</div>
+</div>
+
+<!-- Top Bubble Toast -->
 <div id="save-toast" class="save-toast" role="status" aria-live="polite">
   <span class="bubble-dot"></span>
-  <span id="save-toast-text">Saved</span>
+  <span id="save-toast-text">Project saved</span>
 </div>
 
 <div class="app">
@@ -803,12 +936,14 @@ main {
     <div class="brand">ficstudio<span>.</span></div>
     <div class="top-actions">
       <select id="theme-picker" class="theme-select" aria-label="App theme" onchange="setAppTheme(this.value)">
+        <option value="system">Match device</option>
         <option value="light">Light</option>
         <option value="lavender">Lavender</option>
         <option value="blush">Blush</option>
         <option value="mint">Mint</option>
         <option value="dark">Dark</option>
       </select>
+      <button class="pill-btn bubbly" type="button" onclick="openInstallModal()">Home Screen</button>
       <button id="api-modal-btn" class="pill-btn bubbly" type="button" onclick="openApiModal()">API Key</button>
     </div>
   </header>
@@ -819,11 +954,12 @@ main {
       <button id="tab-train" class="bubbly" type="button" onclick="switchTab('train')">Train &amp; Memory</button>
     </div>
     <select id="model-picker" class="model-select" aria-label="Gemini model" onchange="setSelectedModel(this.value)">
-      <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+      <option value="gemini-3.8-flash" selected>gemini-3.8-flash</option>
+      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+      <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
       <option value="gemini-4-argon">gemini-4-argon</option>
       <option value="gemini-4-carbon">gemini-4-carbon</option>
       <option value="gemini-4-neon">gemini-4-neon</option>
-      <option value="gemini-3.8-flash">gemini-3.8-flash</option>
     </select>
   </nav>
 
@@ -838,7 +974,7 @@ main {
         <button class="ghost-pill bubbly" type="button" onclick="clearChat()">Clear chat</button>
       </div>
 
-      <div id="chat-stream" class="chat-stream"></div>
+      <div id="chat-stream" class="chat-stream scroll-area"></div>
 
       <div class="composer-box">
         <div id="staged-files" class="staged-files"></div>
@@ -853,47 +989,109 @@ main {
 
     <!-- TRAINING & MEMORY WORKSPACE -->
     <section id="view-train" class="view">
-      <div class="panel-card">
-        <h3>Style Rules</h3>
-        <p class="panel-desc">Tell FicStudio how you like your prose paced, POV, dialogue rhythm, tension, and phrases to avoid.</p>
-        <textarea id="style-rules-input" class="train-textarea" placeholder="Example: Third-person limited, slow-burn tension, natural banter, avoid purple melodrama or cliché metaphors."></textarea>
-      </div>
+      <div class="train-scroll scroll-area">
+        <div class="panel-card">
+          <h3>Style Rules</h3>
+          <p class="panel-desc">Define POV, pacing, dialogue rhythm, emotional tone, and tropes or phrases to avoid.</p>
+          <textarea id="style-rules-input" class="train-textarea" placeholder="Example: Third-person limited, slow-burn tension, natural banter, crisp paragraph breaks, avoid purple prose."></textarea>
+        </div>
 
-      <div class="panel-card">
-        <h3>Writing Samples (Few-Shot Examples)</h3>
-        <p class="panel-desc">Paste short scenes or excerpts written in the exact voice you want the model to learn from.</p>
-        <textarea id="writing-samples-input" class="train-textarea" placeholder="Paste 1-3 short example scenes here..."></textarea>
-      </div>
+        <div class="panel-card">
+          <h3>Writing Samples (Few-Shot Voice)</h3>
+          <p class="panel-desc">Paste short scenes or excerpts written in the voice you want FicStudio to match.</p>
+          <textarea id="writing-samples-input" class="train-textarea" placeholder="Paste 1-3 short example scenes here..."></textarea>
+        </div>
 
-      <div class="panel-card">
-        <h3>Lore &amp; Canon Memory</h3>
-        <p class="panel-desc">Keep character voices, world/canon facts, relationship dynamics, and current plot threads in mind.</p>
-        <textarea id="lore-memory-input" class="train-textarea" placeholder="Characters, canon rules, setting details, and ongoing plot beats..."></textarea>
-      </div>
+        <div class="panel-card">
+          <h3>Lore &amp; Canon Memory</h3>
+          <p class="panel-desc">Keep character personalities, canon details, relationship dynamics, and active plot beats handy.</p>
+          <textarea id="lore-memory-input" class="train-textarea" placeholder="Characters, canon facts, setting rules, and current plot threads..."></textarea>
+        </div>
 
-      <div class="train-actions">
-        <button class="primary-pill bubbly" type="button" onclick="saveTrainingData(true)">Save training &amp; memory</button>
-        <button id="distill-btn" class="secondary-pill bubbly" type="button" onclick="distillChatIntoMemory()">Distill Chat into Memory</button>
+        <div class="train-actions">
+          <button class="primary-pill bubbly" type="button" onclick="saveTrainingData(true)">Save training &amp; memory</button>
+          <button id="distill-btn" class="secondary-pill bubbly" type="button" onclick="distillChatIntoMemory()">Distill Chat into Memory</button>
+        </div>
+        <div id="train-status" class="status-note"></div>
       </div>
-      <div id="train-status" class="status-note"></div>
     </section>
   </main>
 </div>
 
-<!-- API KEY & BACKUP MODAL -->
+<!-- ADD TO HOME SCREEN & GITHUB PAGES PWA MODAL -->
+<div id="install-modal" class="modal-backdrop" onclick="if(event.target===this)closeInstallModal()">
+  <div class="modal scroll-area">
+    <h3>Add to Home Screen &amp; PWA Setup</h3>
+    <p>iOS Safari does not allow websites to trigger an automatic install popup, so adding FicStudio to your Home Screen takes a quick manual tap—and adding <code>manifest.json</code> + <code>sw.js</code> in your GitHub repo completes standalone PWA mode.</p>
+
+    <ol class="steps-list">
+      <li>Open your live <strong>GitHub Pages</strong> URL in <strong>Safari</strong> on iPhone.</li>
+      <li>Tap the <strong>Share</strong> button (square with up arrow) in Safari.</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+    </ol>
+
+    <label>Repo file 1: <code>manifest.json</code> (same folder as index.html)</label>
+    <div class="code-snippet-box" id="snippet-manifest">{
+  "name": "FicStudio",
+  "short_name": "FicStudio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#8278d9",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}</div>
+    <button class="secondary-pill bubbly" type="button" onclick="copySnippet('snippet-manifest', 'manifest.json copied')">Copy manifest.json</button>
+
+    <label style="margin-top:12px">Repo file 2: <code>sw.js</code> (basic offline/cache worker)</label>
+    <div class="code-snippet-box" id="snippet-sw">const CACHE = "ficstudio-v1";
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.json"])));
+});
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+});</div>
+    <button class="secondary-pill bubbly" type="button" onclick="copySnippet('snippet-sw', 'sw.js copied')">Copy sw.js</button>
+
+    <div class="modal-row">
+      <button class="primary-pill bubbly" type="button" onclick="closeInstallModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- API KEY & FALLBACK PROVIDER MODAL -->
 <div id="api-modal" class="modal-backdrop" onclick="if(event.target===this)closeApiModal()">
-  <div class="modal">
-    <h3>Gemini API Key &amp; Backup</h3>
-    <p>Stored locally in your browser on this device. No server proxy is used.</p>
-    <input id="api-key-input" type="password" placeholder="Paste your Gemini API key (AIza...)" autocomplete="off">
+  <div class="modal scroll-area">
+    <h3>API Keys &amp; Backup</h3>
+    <p>Keys are saved locally in your browser on this device. If Gemini hits a 503 high-demand spike or daily cap, FicStudio automatically retries and can optionally fall back to an OpenAI-compatible text endpoint (such as Groq or OpenRouter).</p>
+
+    <label for="api-key-input">Gemini API Key (Primary)</label>
+    <input id="api-key-input" type="password" placeholder="Paste Gemini key (AIza...)" autocomplete="off">
+
+    <label for="fallback-provider-select">Optional Text Fallback Provider (on 503 / 429)</label>
+    <select id="fallback-provider-select">
+      <option value="none">None (Gemini retry + fallback models only)</option>
+      <option value="groq">Groq (OpenAI-compatible free tier)</option>
+      <option value="openrouter">OpenRouter (OpenAI-compatible :free models)</option>
+    </select>
+
+    <label for="fallback-key-input">Fallback API Key (Optional)</label>
+    <input id="fallback-key-input" type="password" placeholder="Paste Groq or OpenRouter key (optional)" autocomplete="off">
+
+    <label for="fallback-model-input">Fallback Model ID (Optional)</label>
+    <input id="fallback-model-input" type="text" placeholder="e.g. llama-3.3-70b-versatile or openrouter/free">
+
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="primary-pill bubbly" type="button" onclick="saveApiKey()">Save key</button>
-      <button class="secondary-pill bubbly" type="button" onclick="testApiConnection()">Test connection</button>
+      <button class="primary-pill bubbly" type="button" onclick="saveApiSettings()">Save settings</button>
+      <button class="secondary-pill bubbly" type="button" onclick="testApiConnection()">Test Gemini</button>
     </div>
     <div id="api-status" class="status-note"></div>
 
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
-    <p style="margin-bottom:8px">Export or import your training rules, memory, and chat history as JSON.</p>
+    <p style="margin-bottom:8px">Back up or restore your training rules, memory, and chat history as JSON.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="secondary-pill bubbly" type="button" onclick="exportAllJson()">Export JSON</button>
       <button class="secondary-pill bubbly" type="button" onclick="document.getElementById('import-json-input').click()">Import JSON</button>
@@ -909,6 +1107,9 @@ main {
 <script>
 const STORAGE_KEYS = {
   apiKey: "ficstudio_gemini_api_key_v1",
+  fallbackProvider: "ficstudio_fallback_provider_v1",
+  fallbackKey: "ficstudio_fallback_key_v1",
+  fallbackModel: "ficstudio_fallback_model_v1",
   model: "ficstudio_model_v1",
   theme: "ficstudio_theme_v1",
   displayMode: "ficstudio_display_mode_v1",
@@ -920,8 +1121,11 @@ const STORAGE_KEYS = {
 
 let state = {
   apiKey: localStorage.getItem(STORAGE_KEYS.apiKey) || "",
-  model: localStorage.getItem(STORAGE_KEYS.model) || "gemini-4-hydrogen",
-  theme: localStorage.getItem(STORAGE_KEYS.theme) || "light",
+  fallbackProvider: localStorage.getItem(STORAGE_KEYS.fallbackProvider) || "none",
+  fallbackKey: localStorage.getItem(STORAGE_KEYS.fallbackKey) || "",
+  fallbackModel: localStorage.getItem(STORAGE_KEYS.fallbackModel) || "",
+  model: localStorage.getItem(STORAGE_KEYS.model) || "gemini-3.8-flash",
+  theme: localStorage.getItem(STORAGE_KEYS.theme) || "system",
   displayMode: localStorage.getItem(STORAGE_KEYS.displayMode) || "tumblr",
   styleRules: localStorage.getItem(STORAGE_KEYS.styleRules) || "",
   writingSamples: localStorage.getItem(STORAGE_KEYS.writingSamples) || "",
@@ -936,6 +1140,15 @@ try {
   if (Array.isArray(parsed)) state.messages = parsed;
 } catch (err) {
   state.messages = [];
+}
+
+/* SPLASH SCREEN */
+function dismissSplash() {
+  const splash = document.getElementById("splash-screen");
+  if (!splash) return;
+  setTimeout(() => {
+    splash.classList.add("is-hidden");
+  }, 550);
 }
 
 /* BUBBLY TAP + TOP TOAST (DISMISSES ON SCROLL) */
@@ -957,7 +1170,7 @@ function hideToast(immediate = false) {
   toastHideTimer = setTimeout(() => toast.classList.remove("is-leaving"), 280);
 }
 
-function showSavedToast(label = "Saved") {
+function showSavedToast(label = "Project saved") {
   const toast = document.getElementById("save-toast");
   const text = document.getElementById("save-toast-text");
   if (!toast || !text) return;
@@ -967,7 +1180,7 @@ function showSavedToast(label = "Saved") {
   toast.classList.remove("is-leaving", "is-showing");
   void toast.offsetWidth;
   toast.classList.add("is-showing");
-  toastTimer = setTimeout(() => hideToast(false), 1750);
+  toastTimer = setTimeout(() => hideToast(false), 1800);
 }
 
 document.addEventListener("click", (e) => {
@@ -982,17 +1195,43 @@ document.addEventListener("click", (e) => {
 window.addEventListener("scroll", () => hideToast(true), { passive: true });
 document.addEventListener("scroll", () => hideToast(true), { passive: true, capture: true });
 
-/* THEME & NAVIGATION */
-function setAppTheme(theme) {
+/* THEME (INCLUDING MATCH-DEVICE SYSTEM THEME) */
+const systemDarkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+function resolveThemeClass(pref) {
+  if (pref === "system") {
+    return systemDarkQuery && systemDarkQuery.matches ? "theme-dark" : "theme-light";
+  }
   const allowed = ["light", "lavender", "blush", "mint", "dark"];
-  const chosen = allowed.includes(theme) ? theme : "light";
-  state.theme = chosen;
-  document.body.className = "theme-" + chosen;
-  document.getElementById("theme-picker").value = chosen;
-  localStorage.setItem(STORAGE_KEYS.theme, chosen);
-  showSavedToast("Theme saved");
+  return "theme-" + (allowed.includes(pref) ? pref : "light");
 }
 
+function applyThemeToDom() {
+  document.body.className = resolveThemeClass(state.theme);
+  const picker = document.getElementById("theme-picker");
+  if (picker) picker.value = state.theme;
+}
+
+function setAppTheme(theme, notify = true) {
+  const allowed = ["system", "light", "lavender", "blush", "mint", "dark"];
+  state.theme = allowed.includes(theme) ? theme : "system";
+  localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+  applyThemeToDom();
+  if (notify) showSavedToast("Project saved");
+}
+
+if (systemDarkQuery) {
+  const handleSystemChange = () => {
+    if (state.theme === "system") applyThemeToDom();
+  };
+  if (systemDarkQuery.addEventListener) {
+    systemDarkQuery.addEventListener("change", handleSystemChange);
+  } else if (systemDarkQuery.addListener) {
+    systemDarkQuery.addListener(handleSystemChange);
+  }
+}
+
+/* NAVIGATION & DISPLAY MODE */
 function switchTab(tab) {
   const isChat = tab === "chat";
   document.getElementById("view-chat").classList.toggle("active", isChat);
@@ -1002,10 +1241,10 @@ function switchTab(tab) {
 }
 
 function setSelectedModel(model) {
-  state.model = model || "gemini-4-hydrogen";
+  state.model = model || "gemini-3.8-flash";
   document.getElementById("model-picker").value = state.model;
   localStorage.setItem(STORAGE_KEYS.model, state.model);
-  showSavedToast("Model updated");
+  showSavedToast("Project saved");
 }
 
 function setDisplayMode(mode) {
@@ -1016,7 +1255,30 @@ function setDisplayMode(mode) {
   renderChat();
 }
 
-/* API MODAL & BACKUP */
+/* INSTALL / PWA MODAL */
+function openInstallModal() {
+  document.getElementById("install-modal").classList.add("show");
+}
+
+function closeInstallModal() {
+  document.getElementById("install-modal").classList.remove("show");
+}
+
+function copySnippet(elementId, toastLabel) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const temp = document.createElement("textarea");
+  temp.value = el.textContent || "";
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  try { document.execCommand("copy"); } catch (err) {}
+  temp.remove();
+  showSavedToast(toastLabel || "Copied");
+}
+
+/* API SETTINGS & JSON BACKUP */
 function updateApiButtonBadge() {
   const btn = document.getElementById("api-modal-btn");
   if (!btn) return;
@@ -1031,7 +1293,10 @@ function updateApiButtonBadge() {
 
 function openApiModal() {
   document.getElementById("api-key-input").value = state.apiKey;
-  document.getElementById("api-status").textContent = state.apiKey ? "Key saved locally on this device." : "No key saved yet.";
+  document.getElementById("fallback-provider-select").value = state.fallbackProvider;
+  document.getElementById("fallback-key-input").value = state.fallbackKey;
+  document.getElementById("fallback-model-input").value = state.fallbackModel;
+  document.getElementById("api-status").textContent = state.apiKey ? "Gemini key saved locally." : "No Gemini key saved yet.";
   document.getElementById("api-modal").classList.add("show");
 }
 
@@ -1039,13 +1304,20 @@ function closeApiModal() {
   document.getElementById("api-modal").classList.remove("show");
 }
 
-function saveApiKey() {
-  const val = document.getElementById("api-key-input").value.trim();
-  state.apiKey = val;
-  localStorage.setItem(STORAGE_KEYS.apiKey, val);
+function saveApiSettings() {
+  state.apiKey = document.getElementById("api-key-input").value.trim();
+  state.fallbackProvider = document.getElementById("fallback-provider-select").value;
+  state.fallbackKey = document.getElementById("fallback-key-input").value.trim();
+  state.fallbackModel = document.getElementById("fallback-model-input").value.trim();
+
+  localStorage.setItem(STORAGE_KEYS.apiKey, state.apiKey);
+  localStorage.setItem(STORAGE_KEYS.fallbackProvider, state.fallbackProvider);
+  localStorage.setItem(STORAGE_KEYS.fallbackKey, state.fallbackKey);
+  localStorage.setItem(STORAGE_KEYS.fallbackModel, state.fallbackModel);
+
   updateApiButtonBadge();
-  document.getElementById("api-status").textContent = val ? "Saved locally in localStorage." : "Cleared local API key.";
-  showSavedToast("API key saved");
+  document.getElementById("api-status").textContent = "Saved API settings locally.";
+  showSavedToast("Project saved");
 }
 
 async function testApiConnection() {
@@ -1055,7 +1327,7 @@ async function testApiConnection() {
     statusEl.textContent = "Enter a Gemini API key first.";
     return;
   }
-  statusEl.textContent = "Testing connection with " + state.model + "...";
+  statusEl.textContent = "Testing " + state.model + "...";
   try {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(key)}`,
@@ -1069,13 +1341,13 @@ async function testApiConnection() {
     );
     const data = await res.json();
     if (!res.ok) {
-      statusEl.textContent = "Error: " + (data.error?.message || res.status);
+      statusEl.textContent = "Error (" + res.status + "): " + (data.error?.message || "Request failed");
       return;
     }
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Connected";
-    statusEl.textContent = "Connected! Model replied: " + reply.trim();
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "OK";
+    statusEl.textContent = "Connected! Reply: " + reply.trim();
   } catch (err) {
-    statusEl.textContent = "Network error while testing API key.";
+    statusEl.textContent = "Network error while testing Gemini API.";
   }
 }
 
@@ -1087,6 +1359,10 @@ function exportAllJson() {
     model: state.model,
     theme: state.theme,
     displayMode: state.displayMode,
+    fallback: {
+      provider: state.fallbackProvider,
+      model: state.fallbackModel
+    },
     training: {
       styleRules: state.styleRules,
       writingSamples: state.writingSamples,
@@ -1101,7 +1377,7 @@ function exportAllJson() {
   a.download = "ficstudio-backup.json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showSavedToast("JSON exported");
+  showSavedToast("Project saved");
 }
 
 function importAllJson(fileList) {
@@ -1119,18 +1395,22 @@ function importAllJson(fileList) {
       if (Array.isArray(parsed.messages)) {
         state.messages = parsed.messages;
       }
-      if (parsed.model) setSelectedModel(parsed.model);
-      if (parsed.theme) setAppTheme(parsed.theme);
+      if (parsed.model) {
+        state.model = parsed.model;
+        document.getElementById("model-picker").value = state.model;
+        localStorage.setItem(STORAGE_KEYS.model, state.model);
+      }
+      if (parsed.theme) setAppTheme(parsed.theme, false);
       if (parsed.displayMode) setDisplayMode(parsed.displayMode);
 
       persistTraining();
       persistMessages();
       populateTrainingInputs();
       renderChat();
-      document.getElementById("api-status").textContent = "Imported backup successfully.";
-      showSavedToast("Backup imported");
+      document.getElementById("api-status").textContent = "Imported JSON backup.";
+      showSavedToast("Project saved");
     } catch (err) {
-      document.getElementById("api-status").textContent = "Could not parse that JSON file.";
+      document.getElementById("api-status").textContent = "Invalid JSON backup file.";
     }
   };
   reader.readAsText(file);
@@ -1156,42 +1436,36 @@ function persistTraining() {
   localStorage.setItem(STORAGE_KEYS.loreMemory, state.loreMemory);
 }
 
-function saveTrainingData(showToast = true) {
+function saveTrainingData(notify = true) {
   syncTrainingInputsToState();
   persistTraining();
   document.getElementById("train-status").textContent = "Saved style rules, writing samples, and canon memory.";
-  if (showToast) showSavedToast("Memory saved");
+  if (notify) showSavedToast("Project saved");
 }
 
 function buildSystemInstruction() {
   syncTrainingInputsToState();
   const sections = [
-    "You are FicStudio, a creative writing and fanfiction assistant tailored to the user's trained voice and lore.",
-    "When writing stories or scenes, format your response cleanly so it works well as a Tumblr-style fic post:\nStart the first line with 'Title: <short story or scene title>'\nWrite the prose clearly with natural paragraph breaks.\nEnd the last line with 'Tags: #tag1 #tag2 #tag3 #tag4'"
+    "You are FicStudio, a fanfiction and creative writing assistant following the user's style and canon notes.",
+    "For stories or scenes, format cleanly for a Tumblr fic post:\nLine 1: Title: <story or scene title>\nBody: <well-spaced paragraphs and natural dialogue>\nFinal line: Tags: #tag1 #tag2 #tag3 #tag4"
   ];
-  if (state.styleRules.trim()) {
-    sections.push("STYLE RULES:\n" + state.styleRules.trim());
-  }
-  if (state.writingSamples.trim()) {
-    sections.push("WRITING SAMPLES (match the tone, cadence, and dialogue feel without copying lines verbatim):\n" + state.writingSamples.trim());
-  }
-  if (state.loreMemory.trim()) {
-    sections.push("LORE & CANON MEMORY:\n" + state.loreMemory.trim());
-  }
+  if (state.styleRules.trim()) sections.push("STYLE RULES:\n" + state.styleRules.trim());
+  if (state.writingSamples.trim()) sections.push("WRITING SAMPLES (match voice and cadence without copying lines):\n" + state.writingSamples.trim());
+  if (state.loreMemory.trim()) sections.push("LORE & CANON MEMORY:\n" + state.loreMemory.trim());
   return sections.join("\n\n");
 }
 
 async function distillChatIntoMemory() {
   const statusEl = document.getElementById("train-status");
   if (!state.apiKey) {
-    statusEl.textContent = "Add your Gemini API key first (top-right API Key button).";
+    statusEl.textContent = "Add your Gemini API key first in the API Key button.";
     return;
   }
   if (!state.messages.length) {
-    statusEl.textContent = "No chat messages yet to distill.";
+    statusEl.textContent = "No messages in chat yet to distill.";
     return;
   }
-  statusEl.textContent = "Distilling conversation into Lore & Canon Memory...";
+  statusEl.textContent = "Distilling recent chat into Lore & Canon Memory...";
   try {
     const transcript = state.messages
       .slice(-16)
@@ -1205,34 +1479,30 @@ async function distillChatIntoMemory() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{
-              text: "Extract concise, factual canon notes, character dynamics, setting details, and plot developments from the transcript. Keep bullet points crisp and merge thoughtfully with any existing lore."
-            }]
+            parts: [{ text: "Summarize key canon facts, character dynamics, settings, and plot events concisely. Merge cleanly with existing memory." }]
           },
           contents: [{
             role: "user",
-            parts: [{
-              text: `Existing Lore & Canon Memory:\n${state.loreMemory || "(none)"}\n\nRecent Transcript:\n${transcript}\n\nReturn updated Lore & Canon Memory notes.`
-            }]
+            parts: [{ text: `Existing Lore Memory:\n${state.loreMemory || "(none)"}\n\nChat Transcript:\n${transcript}` }]
           }]
         })
       }
     );
     const data = await res.json();
     if (!res.ok) {
-      statusEl.textContent = "Could not distill chat: " + (data.error?.message || res.status);
+      statusEl.textContent = "Could not distill: " + (data.error?.message || res.status);
       return;
     }
-    const extracted = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (extracted) {
-      state.loreMemory = extracted;
+    const updated = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (updated) {
+      state.loreMemory = updated;
       document.getElementById("lore-memory-input").value = state.loreMemory;
       persistTraining();
-      statusEl.textContent = "Updated Lore & Canon Memory from chat.";
-      showSavedToast("Memory updated");
+      statusEl.textContent = "Updated Lore & Canon Memory.";
+      showSavedToast("Project saved");
     }
   } catch (err) {
-    statusEl.textContent = "Error while distilling chat into memory.";
+    statusEl.textContent = "Network error while distilling chat.";
   }
 }
 
@@ -1294,7 +1564,7 @@ function renderStagedFiles() {
   `).join("");
 }
 
-/* CHAT RENDERING & TUMBLR POST PARSER */
+/* CHAT & TUMBLR PARSER */
 function escapeHTML(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1314,8 +1584,7 @@ function parseTumblrFic(rawText) {
       continue;
     }
     if (i === lines.length - 1 && /^tags?\s*:/i.test(line)) {
-      const rawTags = line.replace(/^tags?\s*:/i, "").trim();
-      tags = rawTags
+      tags = line.replace(/^tags?\s*:/i, "").trim()
         .split(/[\s,]+/)
         .map(t => t.replace(/^#+/, "").trim())
         .filter(Boolean);
@@ -1324,18 +1593,12 @@ function parseTumblrFic(rawText) {
     bodyLines.push(lines[i]);
   }
 
-  let body = bodyLines.join("\n").trim();
+  const body = bodyLines.join("\n").trim();
   if (!tags.length) {
-    const inlineTags = body.match(/#[A-Za-z0-9_-]{2,}/g);
-    if (inlineTags && inlineTags.length) {
-      tags = inlineTags.slice(0, 6).map(t => t.replace(/^#+/, ""));
-    }
+    const found = body.match(/#[A-Za-z0-9_-]{2,}/g);
+    if (found && found.length) tags = found.slice(0, 6).map(t => t.replace(/^#+/, ""));
   }
-  if (!title) {
-    title = "Untitled Fic Draft";
-  }
-
-  return { title, body, tags };
+  return { title: title || "Untitled Fic Draft", body, tags };
 }
 
 function renderAttachmentsHtml(attachments) {
@@ -1360,7 +1623,7 @@ function renderChat() {
         <p>Train your style &amp; canon memory in the next tab, add your Gemini API key above, and drop prompts or mood media here.</p>
         <div class="starter-chips">
           <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a slow-burn late-night kitchen scene with soft banter.')">Late-night kitchen scene</button>
-          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a dramatic reunion fic scene based on our lore.')">Dramatic reunion</button>
+          <button class="chip bubbly" type="button" onclick="useStarterPrompt('Write a dramatic reunion fic scene using our canon memory.')">Dramatic reunion</button>
           <button class="chip bubbly" type="button" onclick="useStarterPrompt('Give me 3 angst/comfort prompt ideas matching my style rules.')">Angst/comfort prompts</button>
         </div>
       </div>
@@ -1449,14 +1712,10 @@ function persistMessages() {
   try {
     localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(state.messages));
   } catch (err) {
-    // If large video/image attachments exceed localStorage quota, keep text history gracefully
     const slim = state.messages.map(m => ({
       ...m,
       attachments: (m.attachments || []).map(a => ({
-        name: a.name,
-        kind: a.kind,
-        mimeType: a.mimeType,
-        textContent: a.textContent
+        name: a.name, kind: a.kind, mimeType: a.mimeType, textContent: a.textContent
       }))
     }));
     try { localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(slim)); } catch (e2) {}
@@ -1467,12 +1726,12 @@ function clearChat() {
   state.messages = [];
   persistMessages();
   renderChat();
-  showSavedToast("Chat cleared");
+  showSavedToast("Project saved");
 }
 
 function autoResizeTextarea(el) {
   el.style.height = "auto";
-  el.style.height = Math.min(el.scrollHeight, 150) + "px";
+  el.style.height = Math.min(el.scrollHeight, 140) + "px";
 }
 
 function handleComposerKey(e) {
@@ -1480,6 +1739,76 @@ function handleComposerKey(e) {
     e.preventDefault();
     sendMessage();
   }
+}
+
+/* RETRY + MODEL FALLBACK + OPTIONAL TEXT PROVIDER FALLBACK */
+async function callGeminiWithRetry(apiKey, preferredModel, systemInstructionText, contents) {
+  const fallbackPool = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+  const modelsToTry = [preferredModel, ...fallbackPool.filter(m => m !== preferredModel)];
+  let lastErrorMessage = "Model temporarily unavailable.";
+
+  for (const modelName of modelsToTry) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstructionText }] },
+          contents
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "(Empty response)";
+        return { text: text.trim(), usedModel: modelName };
+      }
+      lastErrorMessage = data.error?.message || ("HTTP " + res.status);
+      if (res.status === 503 || res.status === 429) {
+        const waitMs = 900 * (attempt + 1) + Math.floor(Math.random() * 350);
+        await new Promise(r => setTimeout(r, waitMs));
+        continue;
+      }
+      break;
+    }
+  }
+
+  // Optional OpenAI-compatible text fallback (Groq / OpenRouter)
+  if (state.fallbackProvider !== "none" && state.fallbackKey) {
+    const endpoint = state.fallbackProvider === "groq"
+      ? "https://api.groq.com/openai/v1/chat/completions"
+      : "https://openrouter.ai/api/v1/chat/completions";
+    const defaultModel = state.fallbackProvider === "groq"
+      ? "llama-3.3-70b-versatile"
+      : "openrouter/free";
+    const modelId = state.fallbackModel || defaultModel;
+
+    const textMessages = [
+      { role: "system", content: systemInstructionText },
+      ...contents.map(c => ({
+        role: c.role === "user" ? "user" : "assistant",
+        content: (c.parts || []).map(p => p.text || "[media attachment]").join("\n")
+      }))
+    ];
+
+    const fbRes = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + state.fallbackKey
+      },
+      body: JSON.stringify({ model: modelId, messages: textMessages })
+    });
+    const fbData = await fbRes.json().catch(() => ({}));
+    if (fbRes.ok && fbData.choices?.[0]?.message?.content) {
+      return {
+        text: String(fbData.choices[0].message.content).trim(),
+        usedModel: `${state.fallbackProvider}:${modelId}`
+      };
+    }
+  }
+
+  throw new Error(lastErrorMessage);
 }
 
 async function sendMessage() {
@@ -1491,18 +1820,16 @@ async function sendMessage() {
   if (!text && !attachments.length) return;
   if (!state.apiKey) {
     openApiModal();
-    document.getElementById("api-status").textContent = "Add your Gemini API key first to chat.";
+    document.getElementById("api-status").textContent = "Add your Gemini API key first to send messages.";
     return;
   }
 
-  const userMsg = {
+  state.messages.push({
     role: "user",
     text,
     attachments,
     ts: Date.now()
-  };
-
-  state.messages.push(userMsg);
+  });
   state.stagedFiles = [];
   renderStagedFiles();
   input.value = "";
@@ -1526,56 +1853,39 @@ async function sendMessage() {
           combinedText += `\n\n[Attached file: ${att.name}]\n${att.textContent}`;
         } else if (att.base64 && att.mimeType) {
           parts.push({
-            inlineData: {
-              mimeType: att.mimeType,
-              data: att.base64
-            }
+            inlineData: { mimeType: att.mimeType, data: att.base64 }
           });
         }
       }
-      if (combinedText.trim()) {
-        parts.push({ text: combinedText.trim() });
-      }
+      if (combinedText.trim()) parts.push({ text: combinedText.trim() });
       return {
         role: m.role === "user" ? "user" : "model",
         parts: parts.length ? parts : [{ text: "(attachment)" }]
       };
     });
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: buildSystemInstruction() }]
-          },
-          contents
-        })
-      }
+    const { text: replyText, usedModel } = await callGeminiWithRetry(
+      state.apiKey,
+      state.model,
+      buildSystemInstruction(),
+      contents
     );
 
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error?.message || ("HTTP " + res.status));
-    }
-
-    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || "(Empty response)";
     state.messages.push({
       role: "assistant",
-      text: replyText.trim(),
-      model: state.model,
-      notes: Math.floor(12 + Math.random() * 180),
+      text: replyText,
+      model: usedModel,
+      notes: Math.floor(15 + Math.random() * 220),
       ts: Date.now()
     });
     persistMessages();
     renderChat();
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    const updatedStream = document.getElementById("chat-stream");
+    updatedStream.scrollTop = updatedStream.scrollHeight;
   } catch (err) {
     state.messages.push({
       role: "assistant",
-      text: "Title: Connection Note\nCouldn't reach Gemini: " + (err.message || "Unknown error") + "\nTags: #error #checkapikey",
+      text: "Title: High Demand Notice\nCouldn't get a reply right now: " + (err.message || "Try again shortly.") + "\nTags: #503 #highdemand #retry",
       model: state.model,
       notes: 1,
       ts: Date.now()
@@ -1590,14 +1900,14 @@ async function sendMessage() {
 
 /* INIT */
 function initApp() {
-  document.body.className = "theme-" + state.theme;
-  document.getElementById("theme-picker").value = state.theme;
+  applyThemeToDom();
   document.getElementById("model-picker").value = state.model;
   document.getElementById("mode-tumblr").classList.toggle("active", state.displayMode === "tumblr");
   document.getElementById("mode-bubble").classList.toggle("active", state.displayMode === "bubble");
   populateTrainingInputs();
   updateApiButtonBadge();
   renderChat();
+  dismissSplash();
 }
 
 window.addEventListener("DOMContentLoaded", initApp);
